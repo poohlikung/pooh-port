@@ -131,7 +131,6 @@ export default function TechGravityField({ containerRef }) {
 
     if (prev === gravityEnabled || bodiesRef.current.length === 0) return;
 
-    // Ensure items become visible even if user toggles right away
     if (!hasTriggeredRef.current) {
       hasTriggeredRef.current = true;
       triggerStartRef.current = performance.now();
@@ -140,12 +139,50 @@ export default function TechGravityField({ containerRef }) {
     const bodies = bodiesRef.current;
     const anchors = anchorsRef.current;
 
+    const syncReducedMotionPositions = () => {
+      const { width, height } = boundsRef.current;
+      const bodies = bodiesRef.current;
+      const anchors = anchorsRef.current;
+      if (width <= 0 || height <= 0 || bodies.length === 0) return;
+
+      for (let i = 0; i < bodies.length; i += 1) {
+        const el = itemRefs.current[i];
+        const b = bodies[i];
+        const anchor = anchors[i];
+        if (!el) continue;
+        const targetX = gravityEnabled
+          ? clamp(
+              WALL_PAD +
+                b.size +
+                (i / Math.max(bodies.length - 1, 1)) *
+                  (width - (WALL_PAD + b.size) * 2),
+              WALL_PAD + b.r,
+              width - WALL_PAD - b.r
+            )
+          : anchor?.x ?? b.x;
+        const targetY = gravityEnabled
+          ? height - WALL_PAD - b.r
+          : anchor?.y ?? b.y;
+        const half = b.size / 2;
+        el.style.opacity = "1";
+        el.style.transform = `translate3d(${(targetX - half).toFixed(1)}px, ${(targetY - half).toFixed(1)}px, 0) rotate(${(anchor?.baseAngle ?? 0).toFixed(1)}deg)`;
+      }
+    };
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      syncReducedMotionPositions();
+      return;
+    }
+
     if (!gravityEnabled) {
       // Gravity OFF -> playful Zero-G lift toward cool outer-edge float
       bodies.forEach((b, idx) => {
         b.released = true;
         b.hasEntered = true;
-        b.vx += ((idx % 2 === 0 ? -1 : 1) * (80 + Math.random() * 90));
+        b.vx += (idx % 2 === 0 ? -1 : 1) * (80 + Math.random() * 90);
         b.vy -= 180 + Math.random() * 140;
         b.omega += (Math.random() - 0.5) * 220;
       });
@@ -166,6 +203,10 @@ export default function TechGravityField({ containerRef }) {
   useEffect(() => {
     const container = containerRef?.current;
     if (!container) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const initOrResize = () => {
       const rect = container.getBoundingClientRect();
@@ -194,14 +235,32 @@ export default function TechGravityField({ containerRef }) {
             width - WALL_PAD - half
           );
 
+          if (prefersReducedMotion) {
+            const anchor = anchors[i];
+            return {
+              id: item.id,
+              x: anchor ? anchor.x : spawnX,
+              y: anchor ? anchor.y : height - WALL_PAD - half,
+              vx: 0,
+              vy: 0,
+              angle: anchor ? anchor.baseAngle : 0,
+              omega: 0,
+              size,
+              r,
+              delayMs: 0,
+              released: true,
+              hasEntered: true,
+            };
+          }
+
           return {
             id: item.id,
             x: spawnX,
             y: -size - 12 - (i % 3) * 20,
-            vx: ((i % 2 === 0 ? 1 : -1) * (35 + (i % 4) * 18)),
+            vx: (i % 2 === 0 ? 1 : -1) * (35 + (i % 4) * 18),
             vy: 160 + (i % 3) * 65,
-            angle: ((i % 2 === 0 ? -1 : 1) * (10 + (i % 5) * 6)),
-            omega: ((i % 2 === 0 ? 1 : -1) * (60 + (i % 4) * 35)),
+            angle: (i % 2 === 0 ? -1 : 1) * (10 + (i % 5) * 6),
+            omega: (i % 2 === 0 ? 1 : -1) * (60 + (i % 4) * 35),
             size,
             r,
             delayMs: i * 32,
@@ -229,7 +288,6 @@ export default function TechGravityField({ containerRef }) {
     });
     resizeObserver.observe(container);
 
-    // Trigger gravity rain once the user scrolls into #intro
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -260,7 +318,29 @@ export default function TechGravityField({ containerRef }) {
       if (width > 0 && height > 0 && bodies.length > 0) {
         const topCeil = getTopCeiling(width);
 
-        // 1. Release staggered drops once scrolled into view
+        if (prefersReducedMotion) {
+          for (let i = 0; i < bodies.length; i += 1) {
+            const el = itemRefs.current[i];
+            const b = bodies[i];
+            const anchor = anchors[i];
+            if (!el) continue;
+            const targetX = isGravityOn
+              ? clamp(
+                  WALL_PAD + b.size + (i / Math.max(bodies.length - 1, 1)) * (width - (WALL_PAD + b.size) * 2),
+                  WALL_PAD + b.r,
+                  width - WALL_PAD - b.r
+                )
+              : anchor?.x ?? b.x;
+            const targetY = isGravityOn
+              ? height - WALL_PAD - b.r
+              : anchor?.y ?? b.y;
+            const half = b.size / 2;
+            el.style.opacity = "1";
+            el.style.transform = `translate3d(${(targetX - half).toFixed(1)}px, ${(targetY - half).toFixed(1)}px, 0) rotate(${(anchor?.baseAngle ?? 0).toFixed(1)}deg)`;
+          }
+          return;
+        }
+
         if (hasTriggeredRef.current) {
           const sinceTrigger = now - triggerStartRef.current;
           for (let i = 0; i < bodies.length; i += 1) {
@@ -270,7 +350,6 @@ export default function TechGravityField({ containerRef }) {
           }
         }
 
-        // 2. Integrate forces
         for (let i = 0; i < bodies.length; i += 1) {
           const b = bodies[i];
           if (!b.released || i === drag.index) continue;
@@ -289,7 +368,6 @@ export default function TechGravityField({ containerRef }) {
               b.hasEntered = true;
             }
 
-            // Floor collision
             const floorY = height - WALL_PAD - b.r;
             if (b.y > floorY) {
               b.y = floorY;
@@ -307,14 +385,12 @@ export default function TechGravityField({ containerRef }) {
               }
             }
 
-            // Ceiling collision (active after entering so thrown tiles stay below Navbar)
             const ceilingY = topCeil + b.r;
             if (b.hasEntered && b.y < ceilingY) {
               b.y = ceilingY;
               if (b.vy < 0) b.vy = -b.vy * 0.58;
             }
 
-            // Left / Right walls
             const minX = WALL_PAD + b.r;
             const maxX = width - WALL_PAD - b.r;
             if (b.x < minX) {
@@ -327,7 +403,6 @@ export default function TechGravityField({ containerRef }) {
               b.omega += b.vy * 0.08;
             }
           } else {
-            // Zero-G mode: weightless outer-edge hover with spring attraction
             b.hasEntered = true;
             const anchor = anchors[i];
             if (anchor) {
@@ -360,7 +435,6 @@ export default function TechGravityField({ containerRef }) {
               b.angle += b.omega * dt;
             }
 
-            // Soft bounds in Zero-G when user flings an icon
             const minX = WALL_PAD + b.r;
             const maxX = width - WALL_PAD - b.r;
             const minY = topCeil + b.r;
@@ -382,7 +456,6 @@ export default function TechGravityField({ containerRef }) {
           }
         }
 
-        // 3. Pairwise rigid circle-body collision resolution (3 iterations for crisp piling)
         const iterations = isGravityOn ? 3 : 2;
         for (let iter = 0; iter < iterations; iter += 1) {
           for (let i = 0; i < bodies.length; i += 1) {
@@ -425,7 +498,6 @@ export default function TechGravityField({ containerRef }) {
                   b.y += ny * overlap * 0.5;
                 }
 
-                // Velocity impulse on first solver iteration
                 if (iter === 0) {
                   const rvx = b.vx - a.vx;
                   const rvy = b.vy - a.vy;
@@ -450,7 +522,6 @@ export default function TechGravityField({ containerRef }) {
                       b.vx += halfImp * nx;
                       b.vy += halfImp * ny;
 
-                      // Tangential spin transfer
                       const tx = -ny;
                       const ty = nx;
                       const vt = rvx * tx + rvy * ty;
@@ -464,7 +535,6 @@ export default function TechGravityField({ containerRef }) {
             }
           }
 
-          // Re-clamp floor & walls after collision separation
           for (let i = 0; i < bodies.length; i += 1) {
             const b = bodies[i];
             if (!b.released || i === drag.index) continue;
@@ -475,7 +545,6 @@ export default function TechGravityField({ containerRef }) {
           }
         }
 
-        // 4. Write GPU-accelerated transforms directly to DOM nodes
         for (let i = 0; i < bodies.length; i += 1) {
           const el = itemRefs.current[i];
           const b = bodies[i];
@@ -552,25 +621,35 @@ export default function TechGravityField({ containerRef }) {
     const now = performance.now();
 
     const prevSample = drag.history[drag.history.length - 1];
-    const nextX = clamp(px + drag.offsetX, WALL_PAD + body.r, width - WALL_PAD - body.r);
+    const nextX = clamp(
+      px + drag.offsetX,
+      WALL_PAD + body.r,
+      width - WALL_PAD - body.r
+    );
     const nextY = clamp(
       py + drag.offsetY,
       getTopCeiling(width) + body.r,
       height - WALL_PAD - body.r
     );
 
-    // Give dragged tile instantaneous velocity so it can smash into other tiles while dragged
     if (prevSample) {
       const sampleDt = Math.max((now - prevSample.t) / 1000, 0.008);
-      body.vx = clamp((nextX - body.x) / sampleDt, -MAX_THROW_SPEED, MAX_THROW_SPEED);
-      body.vy = clamp((nextY - body.y) / sampleDt, -MAX_THROW_SPEED, MAX_THROW_SPEED);
+      body.vx = clamp(
+        (nextX - body.x) / sampleDt,
+        -MAX_THROW_SPEED,
+        MAX_THROW_SPEED
+      );
+      body.vy = clamp(
+        (nextY - body.y) / sampleDt,
+        -MAX_THROW_SPEED,
+        MAX_THROW_SPEED
+      );
     }
 
     body.x = nextX;
     body.y = nextY;
 
     drag.history.push({ x: px, y: py, t: now });
-    // Keep last ~90ms of pointer samples for crisp flick velocity
     while (drag.history.length > 2 && now - drag.history[0].t > 90) {
       drag.history.shift();
     }
@@ -593,8 +672,16 @@ export default function TechGravityField({ containerRef }) {
       const first = drag.history[0];
       const last = drag.history[drag.history.length - 1];
       const span = Math.max((last.t - first.t) / 1000, 0.012);
-      const throwVx = clamp(((last.x - first.x) / span) * 1.15, -MAX_THROW_SPEED, MAX_THROW_SPEED);
-      const throwVy = clamp(((last.y - first.y) / span) * 1.15, -MAX_THROW_SPEED, MAX_THROW_SPEED);
+      const throwVx = clamp(
+        ((last.x - first.x) / span) * 1.15,
+        -MAX_THROW_SPEED,
+        MAX_THROW_SPEED
+      );
+      const throwVy = clamp(
+        ((last.y - first.y) / span) * 1.15,
+        -MAX_THROW_SPEED,
+        MAX_THROW_SPEED
+      );
       body.vx = throwVx;
       body.vy = throwVy;
       body.omega = clamp(throwVx * 0.35, -540, 540);
@@ -612,7 +699,7 @@ export default function TechGravityField({ containerRef }) {
 
   return (
     <>
-      {/* Top-Right Gravity ON / OFF Toggle Control */}
+      {/* Top-Right Neo-Editorial Gravity ON / OFF Mechanical Toggle */}
       <div className="absolute top-[4.75rem] sm:top-[5.25rem] right-4 sm:right-6 lg:right-10 z-30">
         <button
           type="button"
@@ -623,38 +710,42 @@ export default function TechGravityField({ containerRef }) {
               ? "ปิด Gravity เพื่อให้ Tech Stack ลอยรอบขอบข้าง"
               : "เปิด Gravity เพื่อให้ Tech Stack ตกลงมาโยนเล่นได้"
           }
-          className={`group inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-bold shadow-sm transition-all ${
+          className={`group inline-flex cursor-pointer items-center gap-2.5 border-2 border-ink px-3.5 py-2 text-xs font-bold shadow-[3px_3px_0px_#070909] neo-press ${
             gravityEnabled
-              ? "border-brand-500/40 bg-white/95 text-neutral-900 hover:border-brand-500 hover:shadow-md"
-              : "border-neutral-900 bg-neutral-950 text-white hover:border-brand-400 hover:shadow-md"
+              ? "bg-white text-ink hover:bg-brand-50"
+              : "bg-ink text-white hover:bg-neutral-900 shadow-[3px_3px_0px_#049688]"
           }`}
         >
           {gravityEnabled ? (
-            <Sparkles className="h-3.5 w-3.5 text-brand-500" />
+            <Sparkles
+              className="h-3.5 w-3.5 text-brand-600"
+              aria-hidden="true"
+            />
           ) : (
-            <Orbit className="h-3.5 w-3.5 text-brand-400" />
+            <Orbit
+              className="h-3.5 w-3.5 text-brand-400"
+              aria-hidden="true"
+            />
           )}
 
           <span className="tracking-wide">
             Gravity:{" "}
             <span
-              className={
-                gravityEnabled ? "text-brand-600" : "text-brand-300"
-              }
+              className={gravityEnabled ? "text-brand-600" : "text-brand-300"}
             >
               {gravityEnabled ? "เปิด" : "ปิด"}
             </span>
           </span>
 
-          {/* Pill Toggle Track */}
+          {/* Crisp Mechanical Switch Track */}
           <span
             aria-hidden="true"
-            className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
+            className={`relative inline-flex h-4 w-7 items-center border border-ink transition-colors ${
               gravityEnabled ? "bg-brand-500" : "bg-neutral-700"
             }`}
           >
             <span
-              className={`inline-block h-3 w-3 rounded-full bg-white shadow-xs transition-transform ${
+              className={`inline-block h-2.5 w-2.5 bg-white transition-transform ${
                 gravityEnabled ? "translate-x-3.5" : "translate-x-0.5"
               }`}
             />
@@ -662,7 +753,7 @@ export default function TechGravityField({ containerRef }) {
         </button>
       </div>
 
-      {/* Physics Interactive Layer */}
+      {/* Physics Interactive Keycap Layer */}
       <div
         aria-label="ไอคอน Tech Stack แบบแรงโน้มถ่วง สามารถลากและโยนเล่นได้"
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
@@ -684,10 +775,10 @@ export default function TechGravityField({ containerRef }) {
               onPointerUp={releaseDrag(index)}
               onPointerCancel={releaseDrag(index)}
               style={{ opacity: 0, willChange: "transform" }}
-              className={`pointer-events-auto absolute top-0 left-0 flex h-[42px] w-[42px] sm:h-[52px] sm:w-[52px] items-center justify-center rounded-2xl border bg-white/95 backdrop-blur-xs select-none touch-none transition-[border-color,box-shadow] ${
+              className={`pointer-events-auto absolute top-0 left-0 flex h-[42px] w-[42px] sm:h-[52px] sm:w-[52px] items-center justify-center border-2 border-ink bg-white select-none touch-none transition-[box-shadow,background-color] ${
                 isDragging
-                  ? "z-30 cursor-grabbing border-brand-500 ring-2 ring-brand-400/50 shadow-[0_14px_30px_rgba(4,150,136,0.34)]"
-                  : "cursor-grab border-neutral-200/90 hover:border-brand-500 shadow-[0_6px_16px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_24px_rgba(4,150,136,0.22)]"
+                  ? "z-30 cursor-grabbing bg-brand-50 shadow-[6px_6px_0px_#049688]"
+                  : "cursor-grab shadow-[3px_3px_0px_#070909] hover:bg-brand-50 hover:shadow-[4px_4px_0px_#049688]"
               }`}
             >
               <Image

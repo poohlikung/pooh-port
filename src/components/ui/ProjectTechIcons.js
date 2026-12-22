@@ -44,9 +44,11 @@ export default function ProjectTechIcons({ items, size = "sm" }) {
         return (
           <div
             key={tech.name}
+            tabIndex={0}
+            role="img"
             title={tech.name}
             aria-label={tech.name}
-            className={`group/tech relative flex ${boxClass} items-center justify-center bg-neutral-50 border border-neutral-200 hover:border-brand-500 hover:bg-white hover:-translate-y-0.5 shadow-2xs transition-all`}
+            className={`group/tech relative flex ${boxClass} items-center justify-center border-2 border-ink bg-paper hover:bg-brand-50 shadow-[2px_2px_0px_#070909] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#049688] transition-all duration-150`}
           >
             {tech.icon ? (
               <Image
@@ -57,11 +59,14 @@ export default function ProjectTechIcons({ items, size = "sm" }) {
                 className={`${imgClass} object-contain`}
               />
             ) : (
-              <LucideIcon className={`${lucideClass} text-brand-600`} />
+              <LucideIcon
+                className={`${lucideClass} text-brand-700`}
+                aria-hidden="true"
+              />
             )}
 
-            {/* Hover-only tooltip */}
-            <span className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-lg bg-neutral-950 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover/tech:opacity-100">
+            {/* Hover & Focus Tooltip */}
+            <span className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap border-2 border-ink bg-ink px-2 py-0.5 text-[10px] font-bold text-white shadow-[2px_2px_0px_#049688] opacity-0 transition-opacity duration-150 group-hover/tech:opacity-100 group-focus-visible/tech:opacity-100">
               {tech.name}
             </span>
           </div>

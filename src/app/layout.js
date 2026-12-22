@@ -1,23 +1,15 @@
 import {
-  Exo_2,
-  Orbitron,
+  Space_Grotesk,
   IBM_Plex_Sans_Thai,
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/providers/MotionProvider";
 
-const exo2 = Exo_2({
-  variable: "--font-exo2",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display-latin",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
-  subsets: ["latin"],
-  weight: ["500", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -44,9 +36,15 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="th"
-      className={`${exo2.variable} ${orbitron.variable} ${ibmPlexThai.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${ibmPlexThai.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-neutral-950 font-sans selection:bg-brand-500/20 selection:text-brand-900">
+      <body className="min-h-full flex flex-col bg-paper text-ink font-sans selection:bg-brand-500 selection:text-ink">
+        <a
+          href="#intro"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:border-2 focus:border-ink focus:bg-brand-500 focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-ink focus:shadow-[4px_4px_0px_#070909]"
+        >
+          ข้ามไปยังเนื้อหาหลัก
+        </a>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

@@ -1,46 +1,33 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-exo2), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-exo2), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-tech: var(--font-orbitron), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-thai: var(--font-thai), var(--font-exo2), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-display-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-tech: var(--font-display-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-thai: var(--font-thai), var(--font-display-latin), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  /* Official FastAPI Teal-Green palette anchored on #049688 */
+  /* Bold Tech / Neo-Editorial Palette: FastAPI Green + Cool Off-White + Deep Ink */
+  --color-paper: #f7fafa;
+  --color-paper-alt: #edf4f3;
+  --color-ink: #070909;
+  --color-ink-soft: #101515;
+  --color-ink-muted: #3b4747;
+
+  /* Official FastAPI Teal-Green scale anchored on #049688 (brand-600 #027368 = 5.6:1 with white) */
   --color-brand-50: #eefcf9;
   --color-brand-100: #d4f8f4;
   --color-brand-200: #a5efe7;
   --color-brand-300: #63ded1;
   --color-brand-400: #1ec4b3;
   --color-brand-500: #049688;
-  --color-brand-600: #037d71;
-  --color-brand-700: #02665c;
-  --color-brand-800: #02524a;
-  --color-brand-900: #023f39;
-  --color-brand-950: #012421;
+  --color-brand-600: #027368;
+  --color-brand-700: #025d54;
+  --color-brand-800: #024a43;
+  --color-brand-900: #023833;
+  --color-brand-950: #01201d;
 
-  --animate-float-slow: float-slow 12s ease-in-out infinite;
-  --animate-float-delayed: float-delayed 15s ease-in-out infinite;
-  --animate-marquee: marquee 26s linear infinite;
-
-  @keyframes float-slow {
-    0%, 100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-      transform: translate3d(16px, -18px, 0) scale(1.04);
-    }
-  }
-
-  @keyframes float-delayed {
-    0%, 100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-      transform: translate3d(-18px, 16px, 0) scale(1.05);
-    }
-  }
+  --animate-marquee: marquee 28s linear infinite;
 
   @keyframes marquee {
     0% {
@@ -52,18 +39,58 @@
   }
 }
 
+/* Architectural Drafting Textures */
+@utility bg-dot-grid {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(7, 9, 9, 0.13) 1.2px, transparent 1.2px);
+}
+
 @utility bg-grid-pattern {
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(17, 17, 19, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 19, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(7, 9, 9, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 9, 9, 0.055) 1px, transparent 1px);
 }
 
 @utility bg-grid-dark {
-  background-size: 44px 44px;
+  background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(4, 150, 136, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(4, 150, 136, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(4, 150, 136, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(4, 150, 136, 0.12) 1px, transparent 1px);
+}
+
+/* Neo-Editorial Graphic Offset Shadows & Tactile Press Primitives */
+@utility neo-shadow-sm {
+  box-shadow: 3px 3px 0px #070909;
+}
+
+@utility neo-shadow {
+  box-shadow: 5px 5px 0px #070909;
+}
+
+@utility neo-shadow-lg {
+  box-shadow: 7px 7px 0px #070909;
+}
+
+@utility neo-shadow-brand {
+  box-shadow: 5px 5px 0px #049688;
+}
+
+@utility neo-shadow-brand-lg {
+  box-shadow: 7px 7px 0px #049688;
+}
+
+@utility neo-press {
+  transition-property: transform, box-shadow, background-color, color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  &:hover {
+    transform: translate(-1.5px, -1.5px);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #070909;
+  }
 }
 
 @utility no-scrollbar {
@@ -84,25 +111,37 @@
   body {
     overflow-x: hidden;
   }
+
+  /* WCAG 2.2 AA/AAA crisp high-contrast keyboard focus indicator */
+  :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 3px solid #049688;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #fafafa;
+  background: #edf4f3;
+  border-left: 1px solid rgba(7, 9, 9, 0.12);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(4, 150, 136, 0.42);
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
+  background: #049688;
+  border: 2px solid #070909;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(4, 150, 136, 0.8);
-  border: 2px solid transparent;
-  background-clip: content-box;
+  background: #027368;
 }

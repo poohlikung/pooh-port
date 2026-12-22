@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 export default function SectionHeading({
   eyebrow,
   title,
@@ -13,53 +11,44 @@ export default function SectionHeading({
   const isCentered = align === "center";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.5 }}
-      className={`${isCentered ? "mx-auto text-center items-center" : "items-start text-left"} flex flex-col ${className}`}
+    <div
+      className={`${
+        isCentered ? "mx-auto text-center items-center" : "items-start text-left"
+      } flex flex-col ${className}`}
     >
       {eyebrow && (
-        <p
-          className={`text-xs sm:text-sm font-bold uppercase tracking-[0.2em] ${
-            dark ? "text-brand-300" : "text-brand-600"
+        <span
+          className={`inline-flex items-center gap-2 border-2 px-3 py-1 text-xs font-bold tracking-wide ${
+            dark
+              ? "border-brand-400 bg-brand-950/90 text-brand-300 shadow-[3px_3px_0px_#049688]"
+              : "border-ink bg-white text-ink shadow-[3px_3px_0px_#049688]"
           }`}
         >
-          {eyebrow}
-        </p>
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 bg-brand-500"
+          />
+          <span>{eyebrow}</span>
+        </span>
       )}
 
       <h2
-        className={`mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase leading-[1.12] ${
-          dark ? "text-white" : "text-neutral-950"
+        className={`mt-4 text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight leading-[1.15] text-balance ${
+          dark ? "text-white" : "text-ink"
         }`}
       >
         {title}
       </h2>
 
-      {/* Figma Signature Horizontal Gradient Rule */}
-      <div
-        className={`mt-4 h-[2px] w-44 sm:w-64 ${
-          isCentered
-            ? dark
-              ? "bg-gradient-to-r from-transparent via-brand-500 to-transparent"
-              : "bg-gradient-to-r from-transparent via-brand-500 to-transparent"
-            : dark
-            ? "bg-gradient-to-r from-brand-500 via-white/70 to-transparent"
-            : "bg-gradient-to-r from-brand-500 via-neutral-950 to-transparent"
-        }`}
-      />
-
       {subtitle && (
         <p
-          className={`mt-4 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed ${
-            dark ? "text-neutral-300" : "text-neutral-600"
+          className={`mt-3.5 max-w-[62ch] text-base sm:text-[1.0625rem] leading-[1.65] ${
+            dark ? "text-neutral-300" : "text-ink-muted"
           }`}
         >
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }

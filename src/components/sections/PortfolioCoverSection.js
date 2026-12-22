@@ -31,7 +31,8 @@ export default function PortfolioCoverSection() {
     const updateVariant = () => {
       const width = window.innerWidth || 1280;
       const height = window.innerHeight || 720;
-      const nextVariant = width / height < PORTRAIT_ASPECT_THRESHOLD ? "mobile" : "desktop";
+      const nextVariant =
+        width / height < PORTRAIT_ASPECT_THRESHOLD ? "mobile" : "desktop";
 
       setVariant((prev) => {
         if (prev && prev !== nextVariant && videoRef.current) {
@@ -99,7 +100,10 @@ export default function PortfolioCoverSection() {
     }
 
     if (resumeTimeRef.current > 0 && Number.isFinite(video.duration)) {
-      video.currentTime = Math.min(resumeTimeRef.current, Math.max(0, video.duration - 0.1));
+      video.currentTime = Math.min(
+        resumeTimeRef.current,
+        Math.max(0, video.duration - 0.1)
+      );
       resumeTimeRef.current = 0;
     }
 
@@ -153,22 +157,29 @@ export default function PortfolioCoverSection() {
   };
 
   const videoSrc = variant === "mobile" ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
-  const posterSrc = variant === "mobile" ? MOBILE_POSTER_SRC : DESKTOP_POSTER_SRC;
+  const posterSrc =
+    variant === "mobile" ? MOBILE_POSTER_SRC : DESKTOP_POSTER_SRC;
 
   return (
     <section
       id="top"
       ref={sectionRef}
       aria-label="หน้าปก Portfolio"
-      className="relative flex h-[100dvh] min-h-[540px] w-full items-center justify-center overflow-hidden bg-brand-950 text-white"
+      className="relative flex h-[100dvh] min-h-[540px] w-full items-center justify-center overflow-hidden bg-brand-950 text-white border-b-2 border-ink"
     >
       {/* Semantic H1 for SEO & Screen Readers */}
       <h1 className="sr-only">PORTFOLIO — Sorawit Wansen (ภู)</h1>
 
       {/* Instant Responsive Poster Layer (Zero CLS / Zero Blank Screen Before First Frame) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
         <picture className="block h-full w-full">
-          <source media="(max-aspect-ratio: 115/100)" srcSet={MOBILE_POSTER_SRC} />
+          <source
+            media="(max-aspect-ratio: 115/100)"
+            srcSet={MOBILE_POSTER_SRC}
+          />
           <img
             src={DESKTOP_POSTER_SRC}
             alt=""
@@ -206,10 +217,10 @@ export default function PortfolioCoverSection() {
       {/* Subtle Bottom Gradient Scrim so Controls & Scroll Cue Stay Ultra-Legible */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-brand-950/75 via-brand-950/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent"
       />
 
-      {/* Centered Square FastAPI-Green Down Arrow Button matching Footer style */}
+      {/* Centered Sharp Square FastAPI-Green Down Arrow Button */}
       <motion.a
         href="#intro"
         aria-label="เลื่อนลงไปยังหน้าแรก"
@@ -221,19 +232,21 @@ export default function PortfolioCoverSection() {
           opacity: { duration: 0.25 },
           y: { duration: 1.8, repeat: Infinity, ease: "easeInOut" },
         }}
-        className={`absolute bottom-7 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex h-11 w-11 shrink-0 items-center justify-center bg-brand-500 hover:bg-white text-white hover:text-neutral-950 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors ${
+        className={`absolute bottom-7 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex h-12 w-12 shrink-0 items-center justify-center border-2 border-ink bg-brand-500 hover:bg-white text-white hover:text-ink shadow-[4px_4px_0px_#070909] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-colors ${
           controlsVisible ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >
-        <ArrowDown className="h-5 w-5" />
+        <ArrowDown className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
       </motion.a>
 
-      {/* Minimal Floating Media Controls (Sound / Replay / Play-Pause) */}
+      {/* Bold Neo-Editorial Floating Media Controls (Sound / Replay / Play-Pause) */}
       <div
         role="group"
         aria-label="ควบคุมวิดีโอหน้าปก"
-        className={`absolute bottom-7 right-3 sm:bottom-10 sm:right-8 z-20 flex items-center gap-1 sm:gap-1.5 transition-opacity duration-200 ${
-          controlsVisible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`absolute bottom-7 right-3 sm:bottom-10 sm:right-8 z-20 flex items-center gap-1.5 transition-opacity duration-200 ${
+          controlsVisible
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
       >
         <button
@@ -241,9 +254,14 @@ export default function PortfolioCoverSection() {
           onClick={handleToggleMute}
           aria-label={isMuted ? "เปิดเสียงวิดีโอ" : "ปิดเสียงวิดีโอ"}
           title={isMuted ? "เปิดเสียง" : "ปิดเสียง"}
-          className="flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center border border-brand-300/25 bg-brand-950/70 text-white backdrop-blur-md hover:border-brand-400 hover:bg-brand-500 transition-colors"
+          tabIndex={controlsVisible ? 0 : -1}
+          className="flex h-10 w-10 sm:h-11 sm:w-11 cursor-pointer items-center justify-center border-2 border-white/30 bg-ink/80 text-white backdrop-blur-sm shadow-[3px_3px_0px_#049688] hover:border-ink hover:bg-brand-500 hover:text-ink transition-colors"
         >
-          {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          {isMuted ? (
+            <VolumeX className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Volume2 className="h-4 w-4" aria-hidden="true" />
+          )}
         </button>
 
         <button
@@ -251,9 +269,10 @@ export default function PortfolioCoverSection() {
           onClick={handleReplay}
           aria-label="เล่นอินโทรใหม่อีกครั้ง"
           title="เล่นใหม่ตั้งแต่ต้น"
-          className="flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center border border-brand-300/25 bg-brand-950/70 text-white backdrop-blur-md hover:border-brand-400 hover:bg-brand-500 transition-colors"
+          tabIndex={controlsVisible ? 0 : -1}
+          className="flex h-10 w-10 sm:h-11 sm:w-11 cursor-pointer items-center justify-center border-2 border-white/30 bg-ink/80 text-white backdrop-blur-sm shadow-[3px_3px_0px_#049688] hover:border-ink hover:bg-brand-500 hover:text-ink transition-colors"
         >
-          <RotateCcw className="h-4 w-4" />
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
         </button>
 
         <button
@@ -261,9 +280,14 @@ export default function PortfolioCoverSection() {
           onClick={handleTogglePlay}
           aria-label={isPlaying ? "หยุดวิดีโอชั่วคราว" : "เล่นวิดีโอต่อ"}
           title={isPlaying ? "หยุดชั่วคราว" : "เล่นต่อ"}
-          className="flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center border border-brand-300/25 bg-brand-950/70 text-white backdrop-blur-md hover:border-brand-400 hover:bg-brand-500 transition-colors"
+          tabIndex={controlsVisible ? 0 : -1}
+          className="flex h-10 w-10 sm:h-11 sm:w-11 cursor-pointer items-center justify-center border-2 border-white/30 bg-ink/80 text-white backdrop-blur-sm shadow-[3px_3px_0px_#049688] hover:border-ink hover:bg-brand-500 hover:text-ink transition-colors"
         >
-          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          {isPlaying ? (
+            <Pause className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Play className="h-4 w-4" aria-hidden="true" />
+          )}
         </button>
       </div>
     </section>
