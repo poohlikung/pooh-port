@@ -1,123 +1,271 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+
+const DESKTOP_VIDEO_SRC = "/videos/portfolio-intro-desktop.mp4";
+const MOBILE_VIDEO_SRC = "/videos/portfolio-intro-mobile.mp4";
+const DESKTOP_POSTER_SRC = "/videos/portfolio-poster-desktop.jpg";
+const MOBILE_POSTER_SRC = "/videos/portfolio-poster-mobile.jpg";
+
+// Switch cleanly between 16:9 Desktop and 9:16 Mobile masters so PORTFOLIO never clips on any aspect ratio
+const PORTRAIT_ASPECT_THRESHOLD = 1.15;
 
 export default function PortfolioCoverSection() {
+  const sectionRef = useRef(null);
+  const videoRef = useRef(null);
+  const resumeTimeRef = useRef(0);
+  const userPausedRef = useRef(false);
+
+  const [variant, setVariant] = useState(null);
+  const [videoReady, setVideoReady] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [controlsVisible, setControlsVisible] = useState(true);
+
+  // Detect viewport aspect ratio (Desktop vs Mobile/Portrait) and handle live resize / rotation
+  useEffect(() => {
+    let rafId = null;
+
+    const updateVariant = () => {
+      const width = window.innerWidth || 1280;
+      const height = window.innerHeight || 720;
+      const nextVariant = width / height < PORTRAIT_ASPECT_THRESHOLD ? "mobile" : "desktop";
+
+      setVariant((prev) => {
+        if (prev && prev !== nextVariant && videoRef.current) {
+          resumeTimeRef.current = videoRef.current.currentTime || 0;
+          setVideoReady(false);
+        }
+        return nextVariant;
+      });
+    };
+
+    const onResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        updateVariant();
+        rafId = null;
+      });
+    };
+
+    updateVariant();
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("orientationchange", onResize, { passive: true });
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Pause cleanly when scrolled completely out of view (saves GPU/battery)
+  useEffect(() => {
+    const video = videoRef.current;
+    const section = sectionRef.current;
+    if (!video || !section || !variant) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        const currentVideo = videoRef.current;
+        if (!entry || !currentVideo) return;
+        setControlsVisible(entry.intersectionRatio >= 0.35);
+        if (entry.isIntersecting) {
+          if (!userPausedRef.current) {
+            currentVideo.play().catch(() => {});
+          }
+        } else {
+          currentVideo.pause();
+        }
+      },
+      { threshold: [0.15, 0.35] }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [variant]);
+
+  const handleLoadedMetadata = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      userPausedRef.current = true;
+      video.pause();
+      setIsPlaying(false);
+      return;
+    }
+
+    if (resumeTimeRef.current > 0 && Number.isFinite(video.duration)) {
+      video.currentTime = Math.min(resumeTimeRef.current, Math.max(0, video.duration - 0.1));
+      resumeTimeRef.current = 0;
+    }
+
+    if (!userPausedRef.current) {
+      video.play().catch(() => {
+        setIsPlaying(false);
+      });
+    }
+  };
+
+  const handleTogglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      userPausedRef.current = false;
+      video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+    } else {
+      userPausedRef.current = true;
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleReplay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    userPausedRef.current = false;
+    video.currentTime = 0;
+    video
+      .play()
+      .then(() => setIsPlaying(true))
+      .catch(() => {});
+  };
+
+  const handleToggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (!nextMuted && video.paused) {
+      userPausedRef.current = false;
+      video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+    }
+  };
+
+  const videoSrc = variant === "mobile" ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
+  const posterSrc = variant === "mobile" ? MOBILE_POSTER_SRC : DESKTOP_POSTER_SRC;
+
   return (
     <section
       id="top"
+      ref={sectionRef}
       aria-label="หน้าปก Portfolio"
-      className="relative flex h-[100dvh] min-h-[540px] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-brand-950 via-brand-700 to-brand-500 text-white"
+      className="relative flex h-[100dvh] min-h-[540px] w-full items-center justify-center overflow-hidden bg-brand-950 text-white"
     >
-      {/* Full-bleed Flowing Organic Layered Contour Waves in FastAPI Teal-Green */}
-      <svg
+      {/* Semantic H1 for SEO & Screen Readers */}
+      <h1 className="sr-only">PORTFOLIO — Sorawit Wansen (ภู)</h1>
+
+      {/* Instant Responsive Poster Layer (Zero CLS / Zero Blank Screen Before First Frame) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
+        <picture className="block h-full w-full">
+          <source media="(max-aspect-ratio: 115/100)" srcSet={MOBILE_POSTER_SRC} />
+          <img
+            src={DESKTOP_POSTER_SRC}
+            alt=""
+            className="h-full w-full object-cover object-center select-none"
+          />
+        </picture>
+      </div>
+
+      {/* Responsive Full-Bleed Marvel-Style FastAPI-Green PORTFOLIO Video */}
+      {variant && (
+        <video
+          key={variant}
+          ref={videoRef}
+          src={videoSrc}
+          poster={posterSrc}
+          autoPlay
+          muted={isMuted}
+          loop
+          playsInline
+          preload="auto"
+          aria-label="วิดีโออินโทรหน้าปก Portfolio สไตล์ Marvel โทนสีเขียว"
+          onLoadedMetadata={handleLoadedMetadata}
+          onCanPlay={() => setVideoReady(true)}
+          onPlaying={() => {
+            setVideoReady(true);
+            setIsPlaying(true);
+          }}
+          onPause={() => setIsPlaying(false)}
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      )}
+
+      {/* Subtle Bottom Gradient Scrim so Controls & Scroll Cue Stay Ultra-Legible */}
+      <div
         aria-hidden="true"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      >
-        <defs>
-          <linearGradient id="wave-g1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#012421" stopOpacity="0.88" />
-            <stop offset="55%" stopColor="#02665c" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#1ec4b3" stopOpacity="0.48" />
-          </linearGradient>
-          <linearGradient id="wave-g2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#049688" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#012421" stopOpacity="0.92" />
-          </linearGradient>
-          <linearGradient id="wave-g3" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#1ec4b3" stopOpacity="0.52" />
-            <stop offset="100%" stopColor="#02524a" stopOpacity="0.2" />
-          </linearGradient>
-        </defs>
-
-        <motion.path
-          animate={{
-            d: [
-              "M-120 140 C 180 320, 440 -60, 760 190 C 1040 400, 1240 60, 1560 250 L1560 940 L-120 940 Z",
-              "M-120 190 C 210 280, 480 -20, 800 220 C 1070 360, 1280 100, 1560 210 L1560 940 L-120 940 Z",
-              "M-120 140 C 180 320, 440 -60, 760 190 C 1040 400, 1240 60, 1560 250 L1560 940 L-120 940 Z",
-            ],
-          }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-          fill="url(#wave-g1)"
-        />
-
-        <motion.path
-          animate={{
-            d: [
-              "M-80 480 C 240 300, 540 640, 880 420 C 1180 220, 1360 500, 1560 380 L1560 940 L-80 940 Z",
-              "M-80 440 C 280 340, 520 600, 860 450 C 1160 260, 1340 460, 1560 410 L1560 940 L-80 940 Z",
-              "M-80 480 C 240 300, 540 640, 880 420 C 1180 220, 1360 500, 1560 380 L1560 940 L-80 940 Z",
-            ],
-          }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-          fill="url(#wave-g2)"
-        />
-
-        <path
-          d="M-60 760 C 180 540, 440 600, 640 790 C 820 940, 1160 600, 1520 710"
-          stroke="url(#wave-g3)"
-          strokeWidth="2.5"
-          fill="none"
-        />
-        <path
-          d="M980 -40 C 860 180, 1080 340, 1300 260 C 1440 200, 1500 320, 1560 400"
-          stroke="rgba(165, 239, 231, 0.28)"
-          strokeWidth="2"
-          fill="none"
-        />
-        <path
-          d="M-40 320 C 150 200, 320 380, 260 580 C 210 740, 60 800, -60 840"
-          stroke="rgba(165, 239, 231, 0.24)"
-          strokeWidth="2"
-          fill="none"
-        />
-        <circle
-          cx="1190"
-          cy="190"
-          r="230"
-          stroke="rgba(165, 239, 231, 0.16)"
-          strokeWidth="1.5"
-          fill="none"
-        />
-        <circle
-          cx="220"
-          cy="700"
-          r="270"
-          stroke="rgba(165, 239, 231, 0.16)"
-          strokeWidth="1.5"
-          fill="none"
-        />
-      </svg>
-
-      {/* Pure Centered PORTFOLIO Title */}
-      <motion.h1
-        initial={{ opacity: 0, scale: 0.94, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="relative z-10 px-4 text-center text-[3.5rem] sm:text-[6rem] md:text-[7.5rem] lg:text-[9.5rem] font-extrabold tracking-[0.06em] text-white leading-none select-none drop-shadow-[0_10px_28px_rgba(0,0,0,0.3)]"
-      >
-        PORTFOLIO
-      </motion.h1>
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-brand-950/75 via-brand-950/25 to-transparent"
+      />
 
       {/* Centered Square FastAPI-Green Down Arrow Button matching Footer style */}
       <motion.a
         href="#intro"
         aria-label="เลื่อนลงไปยังหน้าแรก"
         title="เลื่อนลงไปยังหน้าแรก"
+        tabIndex={controlsVisible ? 0 : -1}
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 6, 0] }}
+        animate={{ opacity: controlsVisible ? 1 : 0, y: [0, 6, 0] }}
         transition={{
-          opacity: { duration: 0.6, delay: 0.35 },
+          opacity: { duration: 0.25 },
           y: { duration: 1.8, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 z-10 flex h-11 w-11 shrink-0 items-center justify-center bg-brand-500 hover:bg-white text-white hover:text-neutral-950 shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors"
+        className={`absolute bottom-7 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex h-11 w-11 shrink-0 items-center justify-center bg-brand-500 hover:bg-white text-white hover:text-neutral-950 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors ${
+          controlsVisible ? "pointer-events-auto" : "pointer-events-none"
+        }`}
       >
         <ArrowDown className="h-5 w-5" />
       </motion.a>
+
+      {/* Minimal Floating Media Controls (Sound / Replay / Play-Pause) */}
+      <div
+        role="group"
+        aria-label="ควบคุมวิดีโอหน้าปก"
+        className={`absolute bottom-7 right-3 sm:bottom-10 sm:right-8 z-20 flex items-center gap-1 sm:gap-1.5 transition-opacity duration-200 ${
+          controlsVisible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={handleToggleMute}
+          aria-label={isMuted ? "เปิดเสียงวิดีโอ" : "ปิดเสียงวิดีโอ"}
+          title={isMuted ? "เปิดเสียง" : "ปิดเสียง"}
+          className="flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center border border-brand-300/25 bg-brand-950/70 text-white backdrop-blur-md hover:border-brand-400 hover:bg-brand-500 transition-colors"
+        >
+          {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleReplay}
+          aria-label="เล่นอินโทรใหม่อีกครั้ง"
+          title="เล่นใหม่ตั้งแต่ต้น"
+          className="flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center border border-brand-300/25 bg-brand-950/70 text-white backdrop-blur-md hover:border-brand-400 hover:bg-brand-500 transition-colors"
+        >
+          <RotateCcw className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={handleTogglePlay}
+          aria-label={isPlaying ? "หยุดวิดีโอชั่วคราว" : "เล่นวิดีโอต่อ"}
+          title={isPlaying ? "หยุดชั่วคราว" : "เล่นต่อ"}
+          className="flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center border border-brand-300/25 bg-brand-950/70 text-white backdrop-blur-md hover:border-brand-400 hover:bg-brand-500 transition-colors"
+        >
+          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+        </button>
+      </div>
     </section>
   );
 }
