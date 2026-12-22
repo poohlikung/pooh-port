@@ -41,12 +41,13 @@ export default function FocusBanner() {
 
   return (
     <section
+      id="focus"
       aria-label="ความถนัดหลัก"
       className="relative overflow-hidden bg-neutral-950 text-white border-y border-neutral-800 py-16 sm:py-20"
     >
-      {/* Subtle dark grid & maroon radial glow (mirrors Figma centered About dark band) */}
+      {/* Subtle dark grid & brand radial glow (mirrors Figma centered About dark band) */}
       <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-70" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-[36rem] rounded-full bg-maroon-800/20 blur-3xl" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-[36rem] rounded-full bg-brand-500/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Centered Figma-Style Title + Gradient Line */}
@@ -70,7 +71,7 @@ export default function FocusBanner() {
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 whileHover={{ y: -4 }}
-                className="flex flex-col items-center text-center bg-maroon-900/90 hover:bg-maroon-800 border border-maroon-700/60 px-6 py-8 shadow-lg shadow-black/30 transition-colors"
+                className="flex flex-col items-center text-center bg-brand-600/90 hover:bg-brand-500 border border-brand-700/60 px-6 py-8 shadow-lg shadow-black/30 transition-colors"
               >
                 <span className="flex h-12 w-12 items-center justify-center bg-neutral-950 text-white border border-white/15">
                   <Icon className="h-5 w-5" />
@@ -98,7 +99,7 @@ export default function FocusBanner() {
               <span className="font-[family-name:var(--font-tech)] text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/90 whitespace-nowrap">
                 {item}
               </span>
-              <span className="h-2 w-2 rounded-full bg-maroon-500 shadow-[0_0_8px_rgba(191,52,78,0.85)]" />
+              <span className="h-2 w-2 rounded-full bg-brand-500 shadow-[0_0_8px_rgba(4,150,136,0.9)]" />
             </div>
           ))}
         </div>

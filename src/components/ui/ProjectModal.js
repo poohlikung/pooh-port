@@ -50,7 +50,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label={labels.close}
-                className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center bg-black/40 hover:bg-maroon-800 text-white transition-colors"
+                className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center bg-black/40 hover:bg-brand-500 text-white transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -120,7 +120,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                       key={point}
                       className="flex items-start gap-2.5 text-sm text-neutral-800"
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-maroon-800" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-brand-600" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -152,7 +152,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-neutral-950 hover:bg-neutral-800 px-5 py-3 sm:py-2.5 text-sm font-bold text-white transition-colors"
                   >
-                    <ExternalLink className="h-4 w-4 text-maroon-300" />
+                    <ExternalLink className="h-4 w-4 text-brand-300" />
                     <span>{labels.demoModalLink}</span>
                   </a>
                 )}
@@ -164,7 +164,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-neutral-950 hover:bg-neutral-800 px-5 py-3 sm:py-2.5 text-sm font-bold text-white transition-colors"
                   >
-                    <Play className="h-4 w-4 fill-maroon-400 text-maroon-400" />
+                    <Play className="h-4 w-4 fill-brand-400 text-brand-400" />
                     <span>{labels.videoModalLink}</span>
                   </a>
                 )}
@@ -173,7 +173,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-maroon-800 hover:bg-maroon-900 px-5 py-3 sm:py-2.5 text-sm font-bold text-white transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-brand-500 hover:bg-brand-600 px-5 py-3 sm:py-2.5 text-sm font-bold text-white transition-colors"
                 >
                   <span>{labels.githubModalLink}</span>
                   <ArrowUpRight className="h-4 w-4" />

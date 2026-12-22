@@ -13,7 +13,7 @@ export default function TikTokShowcase({ showcase, onOpenProfile }) {
         type="button"
         onClick={() => onOpenProfile([profile], 0)}
         aria-label={`ดูภาพ ${profile.title}`}
-        className="group/profile relative aspect-[3/4] cursor-pointer overflow-hidden bg-neutral-100 border border-neutral-200 hover:border-maroon-800 text-left shadow-xs hover:shadow-lg transition-all"
+        className="group/profile relative aspect-[3/4] cursor-pointer overflow-hidden bg-neutral-100 border border-neutral-200 hover:border-brand-500 text-left shadow-xs hover:shadow-lg transition-all"
       >
         <Image
           src={profile.src}
@@ -25,10 +25,10 @@ export default function TikTokShowcase({ showcase, onOpenProfile }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 
         <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1">
-          <span className="bg-maroon-800/95 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-white">
+          <span className="bg-brand-500/95 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-white">
             โปรไฟล์ช่อง
           </span>
-          <span className="flex h-7 w-7 items-center justify-center bg-black/55 text-white group-hover/profile:bg-maroon-800 transition-colors">
+          <span className="flex h-7 w-7 items-center justify-center bg-black/55 text-white group-hover/profile:bg-brand-500 transition-colors">
             <Expand className="h-3.5 w-3.5" />
           </span>
         </div>
@@ -51,7 +51,7 @@ export default function TikTokShowcase({ showcase, onOpenProfile }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`ดูคลิป TikTok: ${clip.title}`}
-          className="group/clip relative aspect-[3/4] overflow-hidden bg-neutral-950 border border-neutral-200 hover:border-maroon-800 text-left shadow-xs hover:shadow-lg transition-all"
+          className="group/clip relative aspect-[3/4] overflow-hidden bg-neutral-950 border border-neutral-200 hover:border-brand-500 text-left shadow-xs hover:shadow-lg transition-all"
         >
           <Image
             src={clip.thumbnail}
@@ -68,13 +68,13 @@ export default function TikTokShowcase({ showcase, onOpenProfile }) {
               {clip.views}
             </span>
             <span className="inline-flex items-center gap-1 bg-black/70 backdrop-blur-sm border border-white/15 px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-semibold text-white">
-              <Heart className="h-2.5 w-2.5 fill-maroon-500 text-maroon-500" />
+              <Heart className="h-2.5 w-2.5 fill-brand-500 text-brand-500" />
               {clip.likes}
             </span>
           </div>
 
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-neutral-950 shadow-md transition-all duration-300 group-hover/clip:scale-110 group-hover/clip:bg-maroon-800 group-hover/clip:text-white">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-neutral-950 shadow-md transition-all duration-300 group-hover/clip:scale-110 group-hover/clip:bg-brand-500 group-hover/clip:text-white">
               <Play className="h-5 w-5 fill-current translate-x-0.5" />
             </span>
           </div>
@@ -83,7 +83,7 @@ export default function TikTokShowcase({ showcase, onOpenProfile }) {
             <p className="line-clamp-2 text-xs sm:text-sm font-bold leading-snug">
               {clip.title}
             </p>
-            <span className="mt-1 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-maroon-200 group-hover/clip:text-white transition-colors">
+            <span className="mt-1 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-brand-200 group-hover/clip:text-white transition-colors">
               <span>ดูคลิปบน TikTok</span>
               <ArrowUpRight className="h-3 w-3" />
             </span>

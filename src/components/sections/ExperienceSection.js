@@ -57,7 +57,7 @@ export default function ExperienceSection() {
 
         {/* Sharp Architectural Timeline */}
         <div className="relative mt-12 pl-5 sm:pl-10">
-          <div className="absolute left-1.5 sm:left-3.5 top-2 bottom-2 w-[2px] bg-gradient-to-b from-maroon-800 via-neutral-950 to-neutral-300" />
+          <div className="absolute left-1.5 sm:left-3.5 top-2 bottom-2 w-[2px] bg-gradient-to-b from-brand-500 via-neutral-950 to-neutral-300" />
 
           <div className="space-y-6">
             {EXPERIENCES.map((exp, idx) => (
@@ -69,14 +69,14 @@ export default function ExperienceSection() {
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 className="relative"
               >
-                <span className="absolute -left-[20px] sm:-left-[34px] top-7 flex h-3.5 w-3.5 sm:h-4 sm:w-4 items-center justify-center bg-maroon-800 ring-4 ring-neutral-50" />
+                <span className="absolute -left-[20px] sm:-left-[34px] top-7 flex h-3.5 w-3.5 sm:h-4 sm:w-4 items-center justify-center bg-brand-500 ring-4 ring-neutral-50" />
 
-                <div className="bg-white border border-neutral-200 border-l-4 border-l-maroon-800 p-5 sm:p-7 shadow-sm hover:border-maroon-800 transition-colors">
+                <div className="bg-white border border-neutral-200 border-l-4 border-l-brand-500 p-5 sm:p-7 shadow-sm hover:border-brand-500 transition-colors">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center bg-neutral-950 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
                       {exp.badge}
                     </span>
-                    <span className="font-mono text-xs sm:text-sm font-bold text-maroon-800">
+                    <span className="font-mono text-xs sm:text-sm font-bold text-brand-600">
                       {exp.year}
                     </span>
                   </div>
@@ -84,7 +84,7 @@ export default function ExperienceSection() {
                   <h3 className="mt-3 text-lg sm:text-xl font-extrabold text-neutral-950">
                     {exp.title}
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm font-semibold text-maroon-800">
+                  <p className="mt-1 text-xs sm:text-sm font-semibold text-brand-600">
                     {exp.role}
                   </p>
                   <p className="mt-3 text-sm sm:text-base leading-relaxed text-neutral-600">
@@ -108,7 +108,7 @@ export default function ExperienceSection() {
                         href={exp.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-maroon-800 hover:text-neutral-950"
+                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-brand-600 hover:text-neutral-950"
                       >
                         <span>{t.visitChannel}</span>
                         <ArrowUpRight className="h-4 w-4" />
@@ -131,7 +131,7 @@ export default function ExperienceSection() {
                           type="button"
                           onClick={() => openPhoto(exp.photos, photoIdx)}
                           aria-label={`ดูภาพ ${photo.title}`}
-                          className={`group/photo relative cursor-pointer overflow-hidden bg-neutral-100 border border-neutral-200 hover:border-maroon-800 text-left shadow-xs hover:shadow-md transition-all ${
+                          className={`group/photo relative cursor-pointer overflow-hidden bg-neutral-100 border border-neutral-200 hover:border-brand-500 text-left shadow-xs hover:shadow-md transition-all ${
                             exp.photos.length === 1
                               ? "aspect-[16/10]"
                               : "aspect-[4/3]"
@@ -151,7 +151,7 @@ export default function ExperienceSection() {
                             } transition-transform duration-500 group-hover/photo:scale-105`}
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-75 group-hover/photo:opacity-90 transition-opacity" />
-                          <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center bg-black/60 text-white opacity-85 group-hover/photo:bg-maroon-800 group-hover/photo:opacity-100 transition-colors">
+                          <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center bg-black/60 text-white opacity-85 group-hover/photo:bg-brand-500 group-hover/photo:opacity-100 transition-colors">
                             <Expand className="h-3.5 w-3.5" />
                           </span>
                           <span className="absolute inset-x-2.5 bottom-2 line-clamp-1 text-[11px] font-semibold text-white">

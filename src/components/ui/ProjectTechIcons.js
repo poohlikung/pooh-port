@@ -46,7 +46,7 @@ export default function ProjectTechIcons({ items, size = "sm" }) {
             key={tech.name}
             title={tech.name}
             aria-label={tech.name}
-            className={`group/tech relative flex ${boxClass} items-center justify-center bg-neutral-50 border border-neutral-200 hover:border-maroon-800 hover:bg-white hover:-translate-y-0.5 shadow-2xs transition-all`}
+            className={`group/tech relative flex ${boxClass} items-center justify-center bg-neutral-50 border border-neutral-200 hover:border-brand-500 hover:bg-white hover:-translate-y-0.5 shadow-2xs transition-all`}
           >
             {tech.icon ? (
               <Image
@@ -57,7 +57,7 @@ export default function ProjectTechIcons({ items, size = "sm" }) {
                 className={`${imgClass} object-contain`}
               />
             ) : (
-              <LucideIcon className={`${lucideClass} text-maroon-800`} />
+              <LucideIcon className={`${lucideClass} text-brand-600`} />
             )}
 
             {/* Hover-only tooltip */}

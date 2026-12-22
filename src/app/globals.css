@@ -7,18 +7,18 @@
   --font-thai: var(--font-thai), var(--font-exo2), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  /* Custom Blood-Red Maroon (แดงเลือดหมู) palette */
-  --color-maroon-50: #fdf2f4;
-  --color-maroon-100: #fbe6e9;
-  --color-maroon-200: #f5ccd3;
-  --color-maroon-300: #eba3b0;
-  --color-maroon-400: #dc6d82;
-  --color-maroon-500: #bf344e;
-  --color-maroon-600: #9f1b32;
-  --color-maroon-700: #850f24;
-  --color-maroon-800: #6e0a1d;
-  --color-maroon-900: #560716;
-  --color-maroon-950: #33030c;
+  /* Official FastAPI Teal-Green palette anchored on #049688 */
+  --color-brand-50: #eefcf9;
+  --color-brand-100: #d4f8f4;
+  --color-brand-200: #a5efe7;
+  --color-brand-300: #63ded1;
+  --color-brand-400: #1ec4b3;
+  --color-brand-500: #049688;
+  --color-brand-600: #037d71;
+  --color-brand-700: #02665c;
+  --color-brand-800: #02524a;
+  --color-brand-900: #023f39;
+  --color-brand-950: #012421;
 
   --animate-float-slow: float-slow 12s ease-in-out infinite;
   --animate-float-delayed: float-delayed 15s ease-in-out infinite;
@@ -62,8 +62,8 @@
 @utility bg-grid-dark {
   background-size: 44px 44px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(4, 150, 136, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(4, 150, 136, 0.08) 1px, transparent 1px);
 }
 
 @utility no-scrollbar {
@@ -95,14 +95,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(110, 10, 29, 0.35);
+  background: rgba(4, 150, 136, 0.42);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(110, 10, 29, 0.72);
+  background: rgba(4, 150, 136, 0.8);
   border: 2px solid transparent;
   background-clip: content-box;
 }

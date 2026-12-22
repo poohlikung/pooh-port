@@ -46,7 +46,7 @@ export default function GallerySection() {
               viewport={{ once: true, amount: 0.18 }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
               whileHover={{ y: -4 }}
-              className={`group relative cursor-pointer overflow-hidden bg-neutral-900 border border-neutral-200 hover:border-maroon-800 text-left shadow-sm hover:shadow-xl transition-all ${item.span} ${
+              className={`group relative cursor-pointer overflow-hidden bg-neutral-900 border border-neutral-200 hover:border-brand-500 text-left shadow-sm hover:shadow-xl transition-all ${item.span} ${
                 item.span.includes("col-span-2")
                   ? "aspect-[16/10] md:aspect-[16/9]"
                   : "aspect-[16/10] sm:aspect-[4/3] md:aspect-auto md:min-h-[290px]"
@@ -67,10 +67,10 @@ export default function GallerySection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
 
               <div className="absolute inset-x-3.5 sm:inset-x-4 top-3.5 sm:top-4 flex items-center justify-between gap-2">
-                <span className="bg-maroon-800/95 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] sm:text-xs font-bold text-white">
+                <span className="bg-brand-500/95 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] sm:text-xs font-bold text-white">
                   {item.tag}
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center bg-black/55 backdrop-blur-md text-white group-hover:bg-maroon-800 transition-colors">
+                <span className="flex h-8 w-8 items-center justify-center bg-black/55 backdrop-blur-md text-white group-hover:bg-brand-500 transition-colors">
                   <Expand className="h-4 w-4" />
                 </span>
               </div>

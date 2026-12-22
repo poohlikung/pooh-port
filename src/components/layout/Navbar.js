@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   motion,
   useScroll,
-  useSpring,
   useMotionValueEvent,
   AnimatePresence,
 } from "framer-motion";
@@ -27,12 +26,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const { scrollY, scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 24);
@@ -48,12 +42,6 @@ export default function Navbar() {
           : "bg-white/85 backdrop-blur-md border-b border-neutral-200/70"
       }`}
     >
-      {/* Top Maroon Scroll Progress Line */}
-      <motion.div
-        style={{ scaleX }}
-        className="h-[2.5px] origin-left bg-gradient-to-r from-neutral-950 via-maroon-800 to-maroon-600"
-      />
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <nav
           aria-label="เมนูหลัก"
@@ -64,9 +52,9 @@ export default function Navbar() {
             href="#top"
             className="group inline-flex items-center gap-2 text-xl sm:text-2xl font-extrabold tracking-tight text-neutral-950"
           >
-            <span className="h-2.5 w-2.5 bg-maroon-800 transition-transform duration-300 group-hover:rotate-45" />
+            <span className="h-2.5 w-2.5 bg-brand-500 transition-transform duration-300 group-hover:rotate-45" />
             <span>
-              Pooh<span className="text-maroon-800">.dev</span>
+              Pooh<span className="text-brand-600">.dev</span>
             </span>
           </a>
 
@@ -76,7 +64,7 @@ export default function Navbar() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="relative py-1.5 text-sm font-semibold tracking-wider text-neutral-700 hover:text-maroon-800 transition-colors after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-maroon-800 after:transition-all hover:after:w-full"
+                  className="relative py-1.5 text-sm font-semibold tracking-wider text-neutral-700 hover:text-brand-600 transition-colors after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-brand-500 after:transition-all hover:after:w-full"
                 >
                   {item.label || t[item.key]}
                 </a>
@@ -84,7 +72,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* Right: Social Icons + Sharp Maroon Resume CTA (like Figma Header) */}
+          {/* Right: Social Icons + Sharp brand Resume CTA (like Figma Header) */}
           <div className="flex items-center gap-3">
             <div className="hidden xl:flex items-center gap-3 pr-2 border-r border-neutral-200 text-neutral-700">
               <a
@@ -92,7 +80,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="hover:text-maroon-800 transition-colors"
+                className="hover:text-brand-600 transition-colors"
               >
                 <GithubIcon className="h-4 w-4" />
               </a>
@@ -101,14 +89,14 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="hover:text-maroon-800 transition-colors"
+                className="hover:text-brand-600 transition-colors"
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
                 aria-label="Email"
-                className="hover:text-maroon-800 transition-colors"
+                className="hover:text-brand-600 transition-colors"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -117,7 +105,7 @@ export default function Navbar() {
             <a
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeFileName}
-              className="hidden sm:inline-flex items-center gap-2 bg-maroon-800 hover:bg-neutral-950 px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-white shadow-sm transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 bg-brand-500 hover:bg-neutral-950 px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-white shadow-sm transition-colors"
             >
               <Download className="h-3.5 w-3.5" />
               <span>{t.resume}</span>
@@ -129,7 +117,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="เปิดปิดเมนู"
               aria-expanded={mobileOpen}
-              className="flex lg:hidden h-10 w-10 cursor-pointer items-center justify-center bg-neutral-950 text-white hover:bg-maroon-800 transition-colors"
+              className="flex lg:hidden h-10 w-10 cursor-pointer items-center justify-center bg-neutral-950 text-white hover:bg-brand-500 transition-colors"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -153,7 +141,7 @@ export default function Navbar() {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={handleNavClick}
-                  className="px-3 py-3 text-sm font-semibold text-neutral-800 hover:bg-maroon-50 hover:text-maroon-800 border-l-2 border-transparent hover:border-maroon-800 transition-colors"
+                  className="px-3 py-3 text-sm font-semibold text-neutral-800 hover:bg-brand-50 hover:text-brand-600 border-l-2 border-transparent hover:border-brand-500 transition-colors"
                 >
                   {item.label || t[item.key]}
                 </a>
@@ -162,7 +150,7 @@ export default function Navbar() {
                 href={PROFILE.resumeUrl}
                 download={PROFILE.resumeFileName}
                 onClick={handleNavClick}
-                className="mt-3 inline-flex items-center justify-center gap-2 bg-maroon-800 hover:bg-neutral-950 px-5 py-3 text-sm font-bold text-white transition-colors"
+                className="mt-3 inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-neutral-950 px-5 py-3 text-sm font-bold text-white transition-colors"
               >
                 <Download className="h-4 w-4" />
                 <span>{t.resume} (PDF)</span>

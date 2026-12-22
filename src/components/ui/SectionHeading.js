@@ -23,7 +23,7 @@ export default function SectionHeading({
       {eyebrow && (
         <p
           className={`text-xs sm:text-sm font-bold uppercase tracking-[0.2em] ${
-            dark ? "text-maroon-300" : "text-maroon-800"
+            dark ? "text-brand-300" : "text-brand-600"
           }`}
         >
           {eyebrow}
@@ -43,11 +43,11 @@ export default function SectionHeading({
         className={`mt-4 h-[2px] w-44 sm:w-64 ${
           isCentered
             ? dark
-              ? "bg-gradient-to-r from-transparent via-maroon-500 to-transparent"
-              : "bg-gradient-to-r from-transparent via-maroon-800 to-transparent"
+              ? "bg-gradient-to-r from-transparent via-brand-500 to-transparent"
+              : "bg-gradient-to-r from-transparent via-brand-500 to-transparent"
             : dark
-            ? "bg-gradient-to-r from-maroon-500 via-white/70 to-transparent"
-            : "bg-gradient-to-r from-maroon-800 via-neutral-950 to-transparent"
+            ? "bg-gradient-to-r from-brand-500 via-white/70 to-transparent"
+            : "bg-gradient-to-r from-brand-500 via-neutral-950 to-transparent"
         }`}
       />
 

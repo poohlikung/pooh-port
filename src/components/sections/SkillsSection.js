@@ -33,7 +33,7 @@ export default function SkillsSection() {
               whileHover={{ y: -4, scale: 1.04 }}
               title={tech.name}
               aria-label={tech.name}
-              className="group relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center bg-white border border-neutral-200 hover:border-maroon-800 shadow-2xs hover:shadow-lg hover:shadow-maroon-900/10 transition-all"
+              className="group relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center bg-white border border-neutral-200 hover:border-brand-500 shadow-2xs hover:shadow-lg hover:shadow-brand-900/10 transition-all"
             >
               <Image
                 src={tech.icon}

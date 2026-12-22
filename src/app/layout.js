@@ -46,7 +46,7 @@ export default function RootLayout({ children }) {
       lang="th"
       className={`${exo2.variable} ${orbitron.variable} ${ibmPlexThai.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-neutral-950 font-sans selection:bg-maroon-800/15 selection:text-maroon-900">
+      <body className="min-h-full flex flex-col bg-white text-neutral-950 font-sans selection:bg-brand-500/20 selection:text-brand-900">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

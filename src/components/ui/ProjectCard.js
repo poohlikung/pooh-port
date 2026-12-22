@@ -39,7 +39,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
       exit={{ opacity: 0, scale: 0.96, y: 10 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
       whileHover={isPlayingVideo ? undefined : { y: -4 }}
-      className="group flex h-full flex-col overflow-hidden bg-white border border-neutral-200 shadow-sm hover:shadow-xl hover:shadow-neutral-950/10 hover:border-maroon-800 transition-all"
+      className="group flex h-full flex-col overflow-hidden bg-white border border-neutral-200 shadow-sm hover:shadow-xl hover:shadow-neutral-950/10 hover:border-brand-500 transition-all"
     >
       {/* Visual Header (Square-ish Cinematic Preview inspired by Figma Video Cards) */}
       <div
@@ -72,7 +72,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
               </>
             ) : (
               <>
-                <div className="pointer-events-none absolute -right-6 -bottom-6 h-28 w-28 rounded-full bg-maroon-500/20 blur-xl transition-transform duration-500 group-hover:scale-125" />
+                <div className="pointer-events-none absolute -right-6 -bottom-6 h-28 w-28 rounded-full bg-brand-500/20 blur-xl transition-transform duration-500 group-hover:scale-125" />
                 <div className="pointer-events-none absolute right-4 bottom-3 opacity-15 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
                   <Icon className="h-20 w-20 text-white" />
                 </div>
@@ -84,7 +84,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
                 <Calendar className="h-3 w-3" />
                 {project.year}
               </span>
-              <span className="bg-maroon-800/95 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white">
+              <span className="bg-brand-500/95 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white">
                 {project.metric}
               </span>
             </div>
@@ -96,7 +96,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
                 aria-label={`เล่นวิดีโอ ${project.title}`}
                 className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center"
               >
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-neutral-950 shadow-2xl transition-transform duration-300 hover:scale-110 hover:bg-maroon-800 hover:text-white">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-neutral-950 shadow-2xl transition-transform duration-300 hover:scale-110 hover:bg-brand-500 hover:text-white">
                   <Play className="h-7 w-7 fill-current translate-x-0.5" />
                 </span>
               </button>
@@ -113,7 +113,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
 
       {/* Card Body (No red subtitle line, matching user request) */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="text-xl font-extrabold uppercase tracking-tight text-neutral-950 group-hover:text-maroon-800 transition-colors">
+        <h3 className="text-xl font-extrabold uppercase tracking-tight text-neutral-950 group-hover:text-brand-600 transition-colors">
           {project.title}
         </h3>
         <p className="mt-2.5 text-sm leading-relaxed text-neutral-600 flex-1">
@@ -130,7 +130,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex cursor-pointer items-center gap-1.5 bg-neutral-950 hover:bg-maroon-800 px-3.5 py-2.5 text-xs font-bold text-white transition-colors"
+            className="inline-flex cursor-pointer items-center gap-1.5 bg-neutral-950 hover:bg-brand-500 px-3.5 py-2.5 text-xs font-bold text-white transition-colors"
           >
             <span>{labels.viewDetails}</span>
           </button>
@@ -141,7 +141,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 bg-maroon-50 hover:bg-maroon-800 border border-maroon-200 hover:border-maroon-800 px-3 py-2 text-xs font-bold text-maroon-900 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 bg-brand-50 hover:bg-brand-500 border border-brand-200 hover:border-brand-500 px-3 py-2 text-xs font-bold text-brand-700 hover:text-white transition-colors"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>{labels.demoLink}</span>
@@ -153,7 +153,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
                 href={project.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 bg-maroon-50 hover:bg-maroon-800 border border-maroon-200 hover:border-maroon-800 px-3 py-2 text-xs font-bold text-maroon-900 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 bg-brand-50 hover:bg-brand-500 border border-brand-200 hover:border-brand-500 px-3 py-2 text-xs font-bold text-brand-700 hover:text-white transition-colors"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 <span>{labels.videoLink}</span>
@@ -164,7 +164,7 @@ export default function ProjectCard({ project, labels, onSelect }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-1.5 py-2 text-xs font-bold text-neutral-600 hover:text-maroon-800 transition-colors"
+              className="inline-flex items-center gap-1 px-1.5 py-2 text-xs font-bold text-neutral-600 hover:text-brand-600 transition-colors"
             >
               <span>{labels.githubLink}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

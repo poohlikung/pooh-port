@@ -11,6 +11,6 @@ export const PROFILE = {
   tiktokHandle: "@poohsamurai (@otyyyh)",
   resumeUrl: "/Sorawit-Wansen-Resume.pdf",
   resumeFileName: "Sorawit-Wansen-Resume.pdf",
-  profileImage: "/images/pooh-profile.jpg",
+  profileImage: "/images/pooh-hero.jpg",
   gpa: "3.07",
 };

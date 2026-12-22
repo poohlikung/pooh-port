@@ -51,14 +51,14 @@ export default function PhotoLightbox({
           >
             {/* Top Bar */}
             <div className="mb-3 flex items-center justify-between gap-2 text-white">
-              <span className="rounded-full bg-maroon-800/90 border border-maroon-500/40 px-3 py-1 text-xs font-mono">
+              <span className="rounded-full bg-brand-500/90 border border-brand-500/40 px-3 py-1 text-xs font-mono">
                 {activeIndex + 1} / {items.length} • {activePhoto.tag}
               </span>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="ปิดภาพขยาย"
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/10 hover:bg-maroon-800 text-white transition-colors"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/10 hover:bg-brand-500 text-white transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -80,7 +80,7 @@ export default function PhotoLightbox({
                     type="button"
                     onClick={onPrev}
                     aria-label="ภาพก่อนหน้า"
-                    className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/70 hover:bg-maroon-800 text-white border border-white/15 backdrop-blur-sm transition-colors"
+                    className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/70 hover:bg-brand-500 text-white border border-white/15 backdrop-blur-sm transition-colors"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -88,7 +88,7 @@ export default function PhotoLightbox({
                     type="button"
                     onClick={onNext}
                     aria-label="ภาพถัดไป"
-                    className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/70 hover:bg-maroon-800 text-white border border-white/15 backdrop-blur-sm transition-colors"
+                    className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/70 hover:bg-brand-500 text-white border border-white/15 backdrop-blur-sm transition-colors"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
