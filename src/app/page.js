@@ -1,5 +1,6 @@
 import { Navbar, Footer, SideSectionNav } from "@/components/layout";
 import {
+  PortfolioCoverSection,
   HeroSection,
   FocusBanner,
   SkillsSection,
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Navbar />
       <SideSectionNav />
       <main className="flex-1">
+        <PortfolioCoverSection />
         <HeroSection />
         <FocusBanner />
         <SkillsSection />

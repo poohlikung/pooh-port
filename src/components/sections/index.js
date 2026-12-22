@@ -1,3 +1,4 @@
+export { default as PortfolioCoverSection } from "./PortfolioCoverSection";
 export { default as HeroSection } from "./HeroSection";
 export { default as FocusBanner } from "./FocusBanner";
 export { default as SkillsSection } from "./SkillsSection";

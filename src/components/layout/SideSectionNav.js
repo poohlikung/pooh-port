@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const SECTIONS = [
-  { id: "top", label: "หน้าแรก" },
+  { id: "intro", label: "แนะนำตัว" },
   { id: "focus", label: "ความถนัดหลัก" },
   { id: "skills", label: "ทักษะ" },
   { id: "projects", label: "ผลงาน" },
@@ -14,17 +14,21 @@ const SECTIONS = [
 ];
 
 export default function SideSectionNav() {
-  const [activeId, setActiveId] = useState("top");
+  const [activeId, setActiveId] = useState("intro");
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     let rafId = null;
 
     const updateActiveSection = () => {
+      const cover = document.getElementById("top");
+      const coverPassed = cover ? cover.getBoundingClientRect().bottom <= 80 : true;
+      setVisible(coverPassed);
+
       const scrollY = window.scrollY;
       const viewportHeight = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
 
-      // If near the very bottom of the page, highlight Contact
       if (scrollY + viewportHeight >= docHeight - 60) {
         setActiveId(SECTIONS[SECTIONS.length - 1].id);
         return;
@@ -66,7 +70,12 @@ export default function SideSectionNav() {
   return (
     <nav
       aria-label="ตัวบอกตำแหน่ง Section"
-      className="fixed bottom-3 left-1/2 -translate-x-1/2 lg:bottom-auto lg:left-auto lg:translate-x-0 lg:right-5 lg:top-1/2 lg:-translate-y-1/2 z-40 flex flex-row lg:flex-col items-center gap-2.5 lg:gap-3 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200/90 px-3.5 py-2 lg:px-2 lg:py-3 shadow-lg shadow-neutral-950/10"
+      aria-hidden={!visible}
+      className={`fixed bottom-3 left-1/2 -translate-x-1/2 lg:bottom-auto lg:left-auto lg:translate-x-0 lg:right-5 lg:top-1/2 lg:-translate-y-1/2 z-40 flex flex-row lg:flex-col items-center gap-2.5 lg:gap-3 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200/90 px-3.5 py-2 lg:px-2 lg:py-3 shadow-lg shadow-neutral-950/10 transition-all duration-300 ${
+        visible
+          ? "opacity-100 pointer-events-auto scale-100"
+          : "opacity-0 pointer-events-none scale-95"
+      }`}
     >
       {SECTIONS.map((sec) => {
         const isActive = activeId === sec.id;
@@ -76,6 +85,7 @@ export default function SideSectionNav() {
             href={`#${sec.id}`}
             aria-label={sec.label}
             aria-current={isActive ? "location" : undefined}
+            tabIndex={visible ? 0 : -1}
             className="group relative flex h-5 w-5 items-center justify-center"
           >
             {/* Hover Label Tooltip to the Left (Desktop) */}
