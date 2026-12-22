@@ -1,0 +1,16 @@
+export const PROFILE = {
+  fullName: "Sorawit Wansen",
+  nickname: "ภู",
+  email: "sorawit.wan@kkumail.com",
+  phone: "090 989 8839",
+  github: "https://github.com/poohlikung",
+  githubHandle: "@poohlikung",
+  instagram: "https://www.instagram.com/soravittz/",
+  instagramHandle: "@soravittz",
+  tiktok: "https://www.tiktok.com/@otyyyh",
+  tiktokHandle: "@poohsamurai (@otyyyh)",
+  resumeUrl: "/Sorawit-Wansen-Resume.pdf",
+  resumeFileName: "Sorawit-Wansen-Resume.pdf",
+  profileImage: "/images/pooh-profile.jpg",
+  gpa: "3.07",
+};
