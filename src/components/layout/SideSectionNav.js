@@ -22,7 +22,9 @@ export default function SideSectionNav() {
 
     const updateActiveSection = () => {
       const cover = document.getElementById("top");
-      const coverPassed = cover ? cover.getBoundingClientRect().bottom <= 80 : true;
+      const coverPassed = cover
+        ? cover.getBoundingClientRect().bottom <= 80
+        : true;
       setVisible(coverPassed);
 
       const scrollY = window.scrollY;
@@ -71,7 +73,7 @@ export default function SideSectionNav() {
     <nav
       aria-label="ตัวบอกตำแหน่ง Section"
       aria-hidden={!visible}
-      className={`fixed bottom-3 left-1/2 -translate-x-1/2 lg:bottom-auto lg:left-auto lg:translate-x-0 lg:right-5 lg:top-1/2 lg:-translate-y-1/2 z-40 flex flex-row lg:flex-col items-center gap-1.5 lg:gap-2 border-2 border-ink bg-white/95 backdrop-blur-sm px-2.5 py-1.5 lg:px-1.5 lg:py-2.5 shadow-[4px_4px_0px_#070909] transition-all duration-300 ${
+      className={`fixed bottom-3 left-1/2 -translate-x-1/2 lg:bottom-auto lg:left-auto lg:translate-x-0 lg:right-5 lg:top-1/2 lg:-translate-y-1/2 z-40 flex flex-row lg:flex-col items-center gap-1.5 lg:gap-2 rounded-full border border-hairline bg-white/86 backdrop-blur-md px-2.5 py-1.5 lg:px-1.5 lg:py-2.5 shadow-[0_8px_28px_rgba(9,12,12,0.08)] transition-all duration-300 ${
         visible
           ? "opacity-100 pointer-events-auto scale-100"
           : "opacity-0 pointer-events-none scale-95"
@@ -88,21 +90,21 @@ export default function SideSectionNav() {
             tabIndex={visible ? 0 : -1}
             className="group relative flex h-6 w-6 items-center justify-center"
           >
-            {/* Hover / Focus Label Tooltip to the Left (Desktop) */}
-            <span className="pointer-events-none absolute right-9 hidden lg:block whitespace-nowrap border-2 border-ink bg-ink px-2.5 py-1 text-[11px] font-bold text-white shadow-[3px_3px_0px_#049688] opacity-0 transition-all duration-150 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">
+            {/* Refined Floating Label Tooltip to the Left (Desktop) */}
+            <span className="pointer-events-none absolute right-9 hidden lg:block whitespace-nowrap rounded-md bg-ink px-2.5 py-1 text-[11px] font-medium text-white shadow-md opacity-0 transition-all duration-200 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">
               {sec.label}
             </span>
 
-            {/* Dot Indicator: Gray when inactive -> Glowing FastAPI Green when active */}
+            {/* Dot Indicator: Soft Gray -> Glowing FastAPI Green */}
             <motion.span
               animate={{
-                scale: isActive ? 1.25 : 1,
+                scale: isActive ? 1.2 : 1,
               }}
-              transition={{ type: "spring", stiffness: 380, damping: 26 }}
-              className={`block rounded-full transition-colors duration-200 ${
+              transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              className={`block rounded-full transition-colors duration-250 ${
                 isActive
-                  ? "h-3 w-3 bg-brand-500 ring-2 ring-ink shadow-[0_0_10px_rgba(4,150,136,0.8)]"
-                  : "h-2.5 w-2.5 bg-neutral-300 group-hover:bg-ink"
+                  ? "h-2.5 w-2.5 bg-brand-500 ring-4 ring-brand-500/20 shadow-[0_0_10px_rgba(4,150,136,0.65)]"
+                  : "h-2 w-2 bg-neutral-300 group-hover:bg-ink-muted"
               }`}
             />
           </a>

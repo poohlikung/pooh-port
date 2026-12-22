@@ -69,7 +69,7 @@ export default function PhotoLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.16 } }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/92 backdrop-blur-xs p-3 sm:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/88 backdrop-blur-md p-3 sm:p-8"
         >
           <motion.div
             ref={dialogRef}
@@ -78,14 +78,14 @@ export default function PhotoLightbox({
             aria-label={activePhoto.title}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.16 } }}
+            exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.16 } }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-4xl max-h-[94dvh] flex flex-col"
           >
             {/* Top Bar */}
             <div className="mb-3 flex items-center justify-between gap-2 text-white">
-              <span className="border-2 border-ink bg-brand-500 px-3 py-1 text-xs font-mono font-extrabold text-ink shadow-[3px_3px_0px_#ffffff]">
+              <span className="rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-3.5 py-1 text-xs font-mono font-medium text-white tabular-nums">
                 {activeIndex + 1} / {items.length} • {activePhoto.tag}
               </span>
               <button
@@ -93,14 +93,14 @@ export default function PhotoLightbox({
                 type="button"
                 onClick={onClose}
                 aria-label="ปิดภาพขยาย"
-                className="flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink bg-white hover:bg-brand-500 text-ink shadow-[3px_3px_0px_#049688] transition-colors"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/10 hover:bg-brand-600 text-white backdrop-blur-md transition-colors duration-200"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Sharp Stage supporting both Landscape & Tall Portrait Screenshots */}
-            <div className="relative h-[56dvh] sm:h-[66dvh] w-full overflow-hidden border-2 border-brand-500 bg-ink shadow-[8px_8px_0px_#049688]">
+            {/* Clean Optical Stage */}
+            <div className="relative h-[56dvh] sm:h-[66dvh] w-full overflow-hidden rounded-2xl border border-white/15 bg-ink shadow-2xl">
               <Image
                 src={activePhoto.src}
                 alt={activePhoto.title}
@@ -115,7 +115,7 @@ export default function PhotoLightbox({
                     type="button"
                     onClick={onPrev}
                     aria-label="ภาพก่อนหน้า"
-                    className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink bg-white hover:bg-brand-500 text-ink shadow-[3px_3px_0px_#070909] transition-colors"
+                    className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 hover:bg-brand-600 text-white backdrop-blur-md transition-colors duration-200"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -123,7 +123,7 @@ export default function PhotoLightbox({
                     type="button"
                     onClick={onNext}
                     aria-label="ภาพถัดไป"
-                    className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink bg-white hover:bg-brand-500 text-ink shadow-[3px_3px_0px_#070909] transition-colors"
+                    className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 hover:bg-brand-600 text-white backdrop-blur-md transition-colors duration-200"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -132,8 +132,8 @@ export default function PhotoLightbox({
             </div>
 
             {/* Caption */}
-            <div className="mt-3 sm:mt-4 border-2 border-white/25 bg-ink-soft p-4 sm:p-5 text-white shadow-[5px_5px_0px_#049688]">
-              <h3 className="text-sm sm:text-lg font-extrabold">
+            <div className="mt-3 sm:mt-4 rounded-2xl border border-white/12 bg-white/[0.06] backdrop-blur-md p-4 sm:p-5 text-white">
+              <h3 className="text-sm sm:text-lg font-bold">
                 {activePhoto.title}
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-neutral-300 leading-relaxed">

@@ -69,63 +69,63 @@ export default function ProjectModal({ project, labels, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.16 } }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/85 backdrop-blur-xs p-3 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/75 backdrop-blur-md p-3 sm:p-4"
         >
           <motion.div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{
               opacity: 0,
-              scale: 0.96,
-              y: 12,
+              scale: 0.97,
+              y: 10,
               transition: { duration: 0.16 },
             }}
-            transition={{ type: "spring", stiffness: 360, damping: 30 }}
+            transition={{ type: "spring", stiffness: 360, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto border-2 border-ink bg-white shadow-[10px_10px_0px_#049688]"
+            className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-hairline bg-white shadow-[0_32px_80px_-24px_rgba(9,12,12,0.45)]"
           >
             {/* Modal Header Banner */}
             <div
-              className={`relative border-b-2 border-ink bg-gradient-to-br ${project.gradient} p-5 sm:p-8 text-white`}
+              className={`relative bg-gradient-to-br ${project.gradient} p-6 sm:p-8 text-white`}
             >
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
                 aria-label={labels.close}
-                className="absolute right-4 top-4 flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink bg-white hover:bg-brand-500 text-ink shadow-[3px_3px_0px_#070909] transition-colors"
+                className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/20 bg-black/30 hover:bg-white text-white hover:text-ink backdrop-blur-md transition-colors duration-200"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
 
-              <div className="flex flex-wrap items-center gap-2 pr-14">
-                <span className="border-2 border-ink bg-ink px-3 py-1 text-xs font-mono font-bold text-white">
+              <div className="flex flex-wrap items-center gap-2 pr-12">
+                <span className="rounded-full border border-white/15 bg-black/35 px-3 py-1 text-xs font-mono font-medium tabular-nums">
                   {project.year}
                 </span>
-                <span className="border-2 border-ink bg-brand-500 px-3 py-1 text-xs font-extrabold text-ink">
+                <span className="rounded-full border border-white/15 bg-brand-600/90 px-3 py-1 text-xs font-semibold text-white">
                   {project.metric}
                 </span>
               </div>
 
               <h3
                 id="project-modal-title"
-                className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight"
+                className="mt-4 text-2xl sm:text-3xl font-bold tracking-[-0.025em]"
               >
                 {project.title}
               </h3>
-              <p className="mt-1 text-sm sm:text-base text-white/90">
+              <p className="mt-1 text-sm sm:text-base text-white/85">
                 {project.subtitle}
               </p>
             </div>
 
             {/* Modal Content */}
-            <div className="p-5 sm:p-8 bg-paper">
+            <div className="p-6 sm:p-8 bg-white">
               {project.youtubeId ? (
-                <div className="mb-6 overflow-hidden border-2 border-ink bg-ink shadow-[5px_5px_0px_#070909]">
+                <div className="mb-6 overflow-hidden rounded-xl border border-hairline bg-ink">
                   <div className="relative aspect-video w-full">
                     <iframe
                       src={`https://www.youtube.com/embed/${project.youtubeId}?rel=0`}
@@ -138,7 +138,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                 </div>
               ) : (
                 project.image && (
-                  <div className="mb-6 overflow-hidden border-2 border-ink bg-white shadow-[5px_5px_0px_#070909]">
+                  <div className="mb-6 overflow-hidden rounded-xl border border-hairline bg-paper">
                     <div className="relative aspect-[16/9] w-full">
                       <Image
                         src={project.image}
@@ -152,20 +152,20 @@ export default function ProjectModal({ project, labels, onClose }) {
                 )
               )}
 
-              <p className="text-sm sm:text-base leading-[1.7] text-ink-muted">
+              <p className="text-sm sm:text-base leading-[1.75] text-ink-muted">
                 {project.details}
               </p>
 
               {/* Highlights */}
-              <div className="mt-6 border-2 border-ink bg-white p-4 sm:p-5 shadow-[4px_4px_0px_#070909]">
-                <h4 className="text-xs font-extrabold tracking-wide text-brand-700">
+              <div className="mt-6 rounded-xl border border-hairline bg-paper p-4 sm:p-5">
+                <h4 className="font-mono text-xs font-semibold tracking-wider text-brand-700">
                   {labels.highlightsTitle}
                 </h4>
                 <ul className="mt-3 space-y-2.5">
                   {project.highlights.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2.5 text-sm text-ink"
+                      className="flex items-start gap-2.5 text-sm text-ink leading-relaxed"
                     >
                       <CheckCircle2
                         className="h-4 w-4 shrink-0 mt-0.5 text-brand-600"
@@ -179,18 +179,18 @@ export default function ProjectModal({ project, labels, onClose }) {
 
               {/* Icon-Only Tech Stack */}
               <div className="mt-6">
-                <h4 className="text-xs font-extrabold tracking-wide text-ink-muted mb-3">
+                <h4 className="font-mono text-xs font-semibold tracking-wider text-ink-muted mb-3">
                   {labels.techTitle}
                 </h4>
                 <ProjectTechIcons items={project.tech} size="md" />
               </div>
 
               {/* Modal Footer */}
-              <div className="mt-7 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-5 border-t-2 border-ink/15">
+              <div className="mt-7 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-5 border-t border-hairline">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full sm:w-auto cursor-pointer border-2 border-ink bg-white hover:bg-neutral-100 px-4 py-2.5 text-sm font-bold text-ink neo-press"
+                  className="w-full sm:w-auto cursor-pointer rounded-xl border border-hairline bg-white hover:bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition-colors"
                 >
                   {labels.close}
                 </button>
@@ -200,10 +200,10 @@ export default function ProjectModal({ project, labels, onClose }) {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-ink hover:bg-neutral-800 px-5 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0px_#049688] neo-press"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-ink hover:bg-neutral-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
                   >
                     <ExternalLink
-                      className="h-4 w-4 text-brand-400"
+                      className="h-4 w-4 text-brand-300"
                       aria-hidden="true"
                     />
                     <span>{labels.demoModalLink}</span>
@@ -215,10 +215,10 @@ export default function ProjectModal({ project, labels, onClose }) {
                     href={project.videoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-ink hover:bg-neutral-800 px-5 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0px_#049688] neo-press"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-ink hover:bg-neutral-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
                   >
                     <Play
-                      className="h-4 w-4 fill-brand-400 text-brand-400"
+                      className="h-4 w-4 fill-brand-300 text-brand-300"
                       aria-hidden="true"
                     />
                     <span>{labels.videoModalLink}</span>
@@ -229,7 +229,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border-2 border-ink bg-brand-600 hover:bg-brand-700 px-5 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0px_#070909] neo-press"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
                 >
                   <span>{labels.githubModalLink}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

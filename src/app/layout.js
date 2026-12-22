@@ -38,10 +38,10 @@ export default function RootLayout({ children }) {
       lang="th"
       className={`${spaceGrotesk.variable} ${ibmPlexThai.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-paper text-ink font-sans selection:bg-brand-500 selection:text-ink">
+      <body className="min-h-full flex flex-col bg-white text-ink font-sans selection:bg-brand-500/20 selection:text-brand-900">
         <a
           href="#intro"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:border-2 focus:border-ink focus:bg-brand-500 focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-ink focus:shadow-[4px_4px_0px_#070909]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:border focus:border-brand-600 focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg"
         >
           ข้ามไปยังเนื้อหาหลัก
         </a>

@@ -7,3 +7,5 @@ export { default as PhotoLightbox } from "./PhotoLightbox";
 export { default as TikTokShowcase } from "./TikTokShowcase";
 export { default as ElectricLightning } from "./ElectricLightning";
 export { default as TechGravityField } from "./TechGravityField";
+export { default as SpotlightSurface } from "./SpotlightSurface";
+export { default as MagneticButton } from "./MagneticButton";

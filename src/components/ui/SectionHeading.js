@@ -17,23 +17,21 @@ export default function SectionHeading({
       } flex flex-col ${className}`}
     >
       {eyebrow && (
-        <span
-          className={`inline-flex items-center gap-2 border-2 px-3 py-1 text-xs font-bold tracking-wide ${
-            dark
-              ? "border-brand-400 bg-brand-950/90 text-brand-300 shadow-[3px_3px_0px_#049688]"
-              : "border-ink bg-white text-ink shadow-[3px_3px_0px_#049688]"
+        <div
+          className={`inline-flex items-center gap-2.5 text-xs font-mono font-medium tracking-[0.14em] ${
+            dark ? "text-brand-300" : "text-brand-700"
           }`}
         >
           <span
             aria-hidden="true"
-            className="h-2 w-2 bg-brand-500"
+            className="h-1.5 w-1.5 rounded-full bg-brand-500"
           />
           <span>{eyebrow}</span>
-        </span>
+        </div>
       )}
 
       <h2
-        className={`mt-4 text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight leading-[1.15] text-balance ${
+        className={`mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] leading-[1.16] text-balance ${
           dark ? "text-white" : "text-ink"
         }`}
       >
@@ -42,7 +40,7 @@ export default function SectionHeading({
 
       {subtitle && (
         <p
-          className={`mt-3.5 max-w-[62ch] text-base sm:text-[1.0625rem] leading-[1.65] ${
+          className={`mt-3.5 max-w-[60ch] text-base sm:text-[1.0625rem] leading-[1.7] ${
             dark ? "text-neutral-300" : "text-ink-muted"
           }`}
         >

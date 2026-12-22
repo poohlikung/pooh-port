@@ -33,7 +33,7 @@ function clamp(val, min, max) {
 }
 
 function getTileSize(width) {
-  return width < 640 ? 42 : 52;
+  return width < 640 ? 40 : 50;
 }
 
 function getTopCeiling(width) {
@@ -93,12 +93,12 @@ function computeEdgeAnchors(width, height, count) {
       side: isLeft ? "left" : "right",
       x: clamp(x, WALL_PAD + half, width - WALL_PAD - half),
       y: clamp(y, getTopCeiling(width) + half + 8, height - WALL_PAD - half),
-      baseAngle: (isLeft ? -1 : 1) * (6 + (sideIndex % 3) * 4),
+      baseAngle: (isLeft ? -1 : 1) * (5 + (sideIndex % 3) * 3.5),
       phase: i * 1.15,
-      speedY: 1.05 + (i % 4) * 0.18,
-      speedX: 0.72 + (i % 3) * 0.14,
-      ampY: isTablet ? 10 : 7,
-      ampX: isTablet ? 6 : 3,
+      speedY: 0.95 + (i % 4) * 0.16,
+      speedX: 0.65 + (i % 3) * 0.12,
+      ampY: isTablet ? 9 : 6,
+      ampX: isTablet ? 5 : 3,
     });
   }
 
@@ -106,14 +106,15 @@ function computeEdgeAnchors(width, height, count) {
 }
 
 export default function TechGravityField({ containerRef }) {
-  const [gravityEnabled, setGravityEnabled] = useState(true);
+  // Starts calmly with Gravity OFF so icons float cleanly along the left & right gutters first
+  const [gravityEnabled, setGravityEnabled] = useState(false);
   const [draggingId, setDraggingId] = useState(null);
 
   const itemRefs = useRef([]);
   const bodiesRef = useRef([]);
   const anchorsRef = useRef([]);
   const boundsRef = useRef({ width: 0, height: 0 });
-  const gravityRef = useRef(true);
+  const gravityRef = useRef(false);
   const hasTriggeredRef = useRef(false);
   const triggerStartRef = useRef(0);
   const dragRef = useRef({
@@ -124,7 +125,7 @@ export default function TechGravityField({ containerRef }) {
     history: [],
   });
 
-  // Sync gravity state and apply playful transition impulses
+  // Sync gravity toggle and apply smooth physical impulses between floating edges & gravity drop
   useEffect(() => {
     const prev = gravityRef.current;
     gravityRef.current = gravityEnabled;
@@ -139,62 +140,56 @@ export default function TechGravityField({ containerRef }) {
     const bodies = bodiesRef.current;
     const anchors = anchorsRef.current;
 
-    const syncReducedMotionPositions = () => {
-      const { width, height } = boundsRef.current;
-      const bodies = bodiesRef.current;
-      const anchors = anchorsRef.current;
-      if (width <= 0 || height <= 0 || bodies.length === 0) return;
-
-      for (let i = 0; i < bodies.length; i += 1) {
-        const el = itemRefs.current[i];
-        const b = bodies[i];
-        const anchor = anchors[i];
-        if (!el) continue;
-        const targetX = gravityEnabled
-          ? clamp(
-              WALL_PAD +
-                b.size +
-                (i / Math.max(bodies.length - 1, 1)) *
-                  (width - (WALL_PAD + b.size) * 2),
-              WALL_PAD + b.r,
-              width - WALL_PAD - b.r
-            )
-          : anchor?.x ?? b.x;
-        const targetY = gravityEnabled
-          ? height - WALL_PAD - b.r
-          : anchor?.y ?? b.y;
-        const half = b.size / 2;
-        el.style.opacity = "1";
-        el.style.transform = `translate3d(${(targetX - half).toFixed(1)}px, ${(targetY - half).toFixed(1)}px, 0) rotate(${(anchor?.baseAngle ?? 0).toFixed(1)}deg)`;
-      }
-    };
-
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      syncReducedMotionPositions();
+      const { width, height } = boundsRef.current;
+      if (width > 0 && height > 0) {
+        for (let i = 0; i < bodies.length; i += 1) {
+          const el = itemRefs.current[i];
+          const b = bodies[i];
+          const anchor = anchors[i];
+          if (!el) continue;
+          const targetX = gravityEnabled
+            ? clamp(
+                WALL_PAD +
+                  b.size +
+                  (i / Math.max(bodies.length - 1, 1)) *
+                    (width - (WALL_PAD + b.size) * 2),
+                WALL_PAD + b.r,
+                width - WALL_PAD - b.r
+              )
+            : anchor?.x ?? b.x;
+          const targetY = gravityEnabled
+            ? height - WALL_PAD - b.r
+            : anchor?.y ?? b.y;
+          const half = b.size / 2;
+          el.style.opacity = "1";
+          el.style.transform = `translate3d(${(targetX - half).toFixed(1)}px, ${(targetY - half).toFixed(1)}px, 0) rotate(${(anchor?.baseAngle ?? 0).toFixed(1)}deg)`;
+        }
+      }
       return;
     }
 
     if (!gravityEnabled) {
-      // Gravity OFF -> playful Zero-G lift toward cool outer-edge float
+      // Gravity OFF -> weightless lift back to calm outer-edge floating orbit
       bodies.forEach((b, idx) => {
         b.released = true;
         b.hasEntered = true;
         b.vx += (idx % 2 === 0 ? -1 : 1) * (80 + Math.random() * 90);
-        b.vy -= 180 + Math.random() * 140;
-        b.omega += (Math.random() - 0.5) * 220;
+        b.vy -= 170 + Math.random() * 130;
+        b.omega += (Math.random() - 0.5) * 200;
       });
     } else {
-      // Gravity ON -> tumble playfully inward off the side edges and bounce!
+      // Gravity ON -> tumble playfully inward off the side edges and bounce along the floor
       bodies.forEach((b, idx) => {
         const anchor = anchors[idx];
         const inwardDir = anchor?.side === "left" ? 1 : -1;
         b.released = true;
         b.hasEntered = true;
-        b.vx += inwardDir * (85 + Math.random() * 135);
-        b.vy -= 40 + Math.random() * 90;
+        b.vx += inwardDir * (95 + Math.random() * 145);
+        b.vy -= 50 + Math.random() * 85;
         b.omega += inwardDir * (90 + Math.random() * 160);
       });
     }
@@ -222,50 +217,28 @@ export default function TechGravityField({ containerRef }) {
       anchorsRef.current = anchors;
 
       if (bodiesRef.current.length === 0) {
-        const spawnMargin = Math.min(90, width * 0.08);
-        const usableWidth = Math.max(size * 2, width - spawnMargin * 2);
-
+        // Initialize calmly right near their outer-edge floating anchors
         bodiesRef.current = GRAVITY_ITEMS.map((item, i) => {
-          const frac =
-            GRAVITY_ITEMS.length > 1 ? i / (GRAVITY_ITEMS.length - 1) : 0.5;
-          const jitterX = ((i % 3) - 1) * 18;
-          const spawnX = clamp(
-            spawnMargin + frac * usableWidth + jitterX,
-            WALL_PAD + half,
-            width - WALL_PAD - half
-          );
-
-          if (prefersReducedMotion) {
-            const anchor = anchors[i];
-            return {
-              id: item.id,
-              x: anchor ? anchor.x : spawnX,
-              y: anchor ? anchor.y : height - WALL_PAD - half,
-              vx: 0,
-              vy: 0,
-              angle: anchor ? anchor.baseAngle : 0,
-              omega: 0,
-              size,
-              r,
-              delayMs: 0,
-              released: true,
-              hasEntered: true,
-            };
-          }
+          const anchor = anchors[i];
+          const startX = anchor ? anchor.x : WALL_PAD + half;
+          const startY = anchor ? anchor.y : getTopCeiling(width) + half + 40;
+          const nudgeOutX = anchor?.side === "left" ? -18 : 18;
 
           return {
             id: item.id,
-            x: spawnX,
-            y: -size - 12 - (i % 3) * 20,
-            vx: (i % 2 === 0 ? 1 : -1) * (35 + (i % 4) * 18),
-            vy: 160 + (i % 3) * 65,
-            angle: (i % 2 === 0 ? -1 : 1) * (10 + (i % 5) * 6),
-            omega: (i % 2 === 0 ? 1 : -1) * (60 + (i % 4) * 35),
+            x: prefersReducedMotion
+              ? startX
+              : clamp(startX + nudgeOutX, WALL_PAD + r, width - WALL_PAD - r),
+            y: prefersReducedMotion ? startY : startY + 14,
+            vx: 0,
+            vy: 0,
+            angle: anchor ? anchor.baseAngle : 0,
+            omega: 0,
             size,
             r,
-            delayMs: i * 32,
-            released: false,
-            hasEntered: false,
+            delayMs: i * 35,
+            released: prefersReducedMotion,
+            hasEntered: true,
           };
         });
       } else {
@@ -288,6 +261,7 @@ export default function TechGravityField({ containerRef }) {
     });
     resizeObserver.observe(container);
 
+    // Gracefully float icons in along the edges once #intro enters view
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -297,7 +271,7 @@ export default function TechGravityField({ containerRef }) {
           }
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.14 }
     );
     intersectionObserver.observe(container);
 
@@ -324,19 +298,13 @@ export default function TechGravityField({ containerRef }) {
             const b = bodies[i];
             const anchor = anchors[i];
             if (!el) continue;
-            const targetX = isGravityOn
-              ? clamp(
-                  WALL_PAD + b.size + (i / Math.max(bodies.length - 1, 1)) * (width - (WALL_PAD + b.size) * 2),
-                  WALL_PAD + b.r,
-                  width - WALL_PAD - b.r
-                )
-              : anchor?.x ?? b.x;
-            const targetY = isGravityOn
-              ? height - WALL_PAD - b.r
-              : anchor?.y ?? b.y;
             const half = b.size / 2;
             el.style.opacity = "1";
-            el.style.transform = `translate3d(${(targetX - half).toFixed(1)}px, ${(targetY - half).toFixed(1)}px, 0) rotate(${(anchor?.baseAngle ?? 0).toFixed(1)}deg)`;
+            el.style.transform = `translate3d(${(
+              (anchor?.x ?? b.x) - half
+            ).toFixed(1)}px, ${((anchor?.y ?? b.y) - half).toFixed(
+              1
+            )}px, 0) rotate(${(anchor?.baseAngle ?? 0).toFixed(1)}deg)`;
           }
           return;
         }
@@ -403,6 +371,7 @@ export default function TechGravityField({ containerRef }) {
               b.omega += b.vy * 0.08;
             }
           } else {
+            // Calm Zero-G orbit around the left & right outer gutters
             b.hasEntered = true;
             const anchor = anchors[i];
             if (anchor) {
@@ -428,7 +397,7 @@ export default function TechGravityField({ containerRef }) {
 
               const targetAngle =
                 anchor.baseAngle +
-                Math.sin(elapsedSec * 0.9 + anchor.phase) * 7;
+                Math.sin(elapsedSec * 0.85 + anchor.phase) * 5.5;
               const angleDiff = targetAngle - b.angle;
               b.omega += angleDiff * 8 * dt;
               b.omega *= Math.pow(0.84, dt * 60);
@@ -699,7 +668,7 @@ export default function TechGravityField({ containerRef }) {
 
   return (
     <>
-      {/* Top-Right Neo-Editorial Gravity ON / OFF Mechanical Toggle */}
+      {/* Top-Right Refined Swiss Hairline Gravity Toggle Pill */}
       <div className="absolute top-[4.75rem] sm:top-[5.25rem] right-4 sm:right-6 lg:right-10 z-30">
         <button
           type="button"
@@ -708,12 +677,12 @@ export default function TechGravityField({ containerRef }) {
           title={
             gravityEnabled
               ? "ปิด Gravity เพื่อให้ Tech Stack ลอยรอบขอบข้าง"
-              : "เปิด Gravity เพื่อให้ Tech Stack ตกลงมาโยนเล่นได้"
+              : "เปิด Gravity เพื่อให้ Tech Stack ตกลงมาลากโยนเล่นได้"
           }
-          className={`group inline-flex cursor-pointer items-center gap-2.5 border-2 border-ink px-3.5 py-2 text-xs font-bold shadow-[3px_3px_0px_#070909] neo-press ${
+          className={`group inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium backdrop-blur-md transition-all duration-200 ${
             gravityEnabled
-              ? "bg-white text-ink hover:bg-brand-50"
-              : "bg-ink text-white hover:bg-neutral-900 shadow-[3px_3px_0px_#049688]"
+              ? "border-brand-500/60 bg-brand-50/90 text-ink shadow-[0_6px_18px_-6px_rgba(4,150,136,0.28)]"
+              : "border-hairline bg-white/90 text-ink-muted hover:border-brand-500/60 hover:text-ink shadow-[0_2px_10px_rgba(9,12,12,0.05)]"
           }`}
         >
           {gravityEnabled ? (
@@ -722,30 +691,31 @@ export default function TechGravityField({ containerRef }) {
               aria-hidden="true"
             />
           ) : (
-            <Orbit
-              className="h-3.5 w-3.5 text-brand-400"
-              aria-hidden="true"
-            />
+            <Orbit className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
           )}
 
-          <span className="tracking-wide">
+          <span>
             Gravity:{" "}
             <span
-              className={gravityEnabled ? "text-brand-600" : "text-brand-300"}
+              className={
+                gravityEnabled
+                  ? "font-semibold text-brand-700"
+                  : "font-semibold text-ink"
+              }
             >
               {gravityEnabled ? "เปิด" : "ปิด"}
             </span>
           </span>
 
-          {/* Crisp Mechanical Switch Track */}
+          {/* Smooth Pill Switch Track */}
           <span
             aria-hidden="true"
-            className={`relative inline-flex h-4 w-7 items-center border border-ink transition-colors ${
-              gravityEnabled ? "bg-brand-500" : "bg-neutral-700"
+            className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors duration-200 ${
+              gravityEnabled ? "bg-brand-500" : "bg-neutral-300"
             }`}
           >
             <span
-              className={`inline-block h-2.5 w-2.5 bg-white transition-transform ${
+              className={`inline-block h-3 w-3 rounded-full bg-white shadow-xs transition-transform duration-200 ${
                 gravityEnabled ? "translate-x-3.5" : "translate-x-0.5"
               }`}
             />
@@ -753,7 +723,7 @@ export default function TechGravityField({ containerRef }) {
         </button>
       </div>
 
-      {/* Physics Interactive Keycap Layer */}
+      {/* Calm-First Floating / Interactive Gravity Tech Stack Layer */}
       <div
         aria-label="ไอคอน Tech Stack แบบแรงโน้มถ่วง สามารถลากและโยนเล่นได้"
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
@@ -775,19 +745,19 @@ export default function TechGravityField({ containerRef }) {
               onPointerUp={releaseDrag(index)}
               onPointerCancel={releaseDrag(index)}
               style={{ opacity: 0, willChange: "transform" }}
-              className={`pointer-events-auto absolute top-0 left-0 flex h-[42px] w-[42px] sm:h-[52px] sm:w-[52px] items-center justify-center border-2 border-ink bg-white select-none touch-none transition-[box-shadow,background-color] ${
+              className={`pointer-events-auto absolute top-0 left-0 flex h-[40px] w-[40px] sm:h-[50px] sm:w-[50px] items-center justify-center rounded-xl border bg-white/92 backdrop-blur-xs select-none touch-none transition-[border-color,box-shadow,opacity] duration-200 ${
                 isDragging
-                  ? "z-30 cursor-grabbing bg-brand-50 shadow-[6px_6px_0px_#049688]"
-                  : "cursor-grab shadow-[3px_3px_0px_#070909] hover:bg-brand-50 hover:shadow-[4px_4px_0px_#049688]"
+                  ? "z-30 cursor-grabbing border-brand-500 ring-2 ring-brand-500/25 shadow-[0_14px_30px_-8px_rgba(4,150,136,0.38)]"
+                  : "cursor-grab border-hairline shadow-[0_4px_14px_rgba(9,12,12,0.06)] hover:border-brand-500/70 hover:shadow-[0_10px_24px_-8px_rgba(4,150,136,0.22)]"
               }`}
             >
               <Image
                 src={item.icon}
                 alt={item.name}
-                width={28}
-                height={28}
+                width={26}
+                height={26}
                 draggable={false}
-                className="pointer-events-none select-none h-6 w-6 sm:h-7 sm:w-7 object-contain"
+                className="pointer-events-none select-none h-5 w-5 sm:h-6 sm:w-6 object-contain"
               />
             </div>
           );
