@@ -33,7 +33,7 @@ const LUCIDE_MAP = {
 };
 
 export default function ProjectTechIcons({ items, size = "sm" }) {
-  const boxClass = size === "md" ? "h-11 w-11 rounded-xl" : "h-9 w-9 rounded-xl";
+  const boxClass = size === "md" ? "h-11 w-11" : "h-9 w-9";
   const imgClass = size === "md" ? "h-6 w-6" : "h-5 w-5";
   const lucideClass = size === "md" ? "h-5 w-5" : "h-4 w-4";
 

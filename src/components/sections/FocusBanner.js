@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Layout, Server, Cpu } from "lucide-react";
 import { SITE_CONTENT } from "@/data";
+import { SectionHeading } from "@/components/ui";
 
 const FOCUS_PILLARS = [
   {
@@ -25,66 +26,81 @@ const FOCUS_PILLARS = [
   },
 ];
 
+const MARQUEE_ITEMS = [
+  "Web Development",
+  "Backend & API",
+  "Robotics & PID",
+  "Next.js & React",
+  "Software Testing",
+  "Arduino & Hardware",
+  "Tech Content Creator",
+];
+
 export default function FocusBanner() {
   const { focusLabel, focusTitle, focusSub } = SITE_CONTENT.hero.infoCards;
 
   return (
     <section
       aria-label="ความถนัดหลัก"
-      className="relative overflow-hidden bg-neutral-950 text-white border-y border-neutral-800 py-10 sm:py-12"
+      className="relative overflow-hidden bg-neutral-950 text-white border-y border-neutral-800 py-16 sm:py-20"
     >
-      <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-maroon-800/25 blur-3xl" />
+      {/* Subtle dark grid & maroon radial glow (mirrors Figma centered About dark band) */}
+      <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-70" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-[36rem] rounded-full bg-maroon-800/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          {/* Left Title */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.45 }}
-            className="shrink-0"
-          >
-            <span className="inline-flex items-center rounded-full bg-maroon-800/90 border border-maroon-500/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-              {focusLabel}
-            </span>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              {focusTitle}
-            </h2>
-            <p className="mt-1 font-mono text-xs sm:text-sm text-maroon-300">
-              {focusSub}
-            </p>
-          </motion.div>
+        {/* Centered Figma-Style Title + Gradient Line */}
+        <SectionHeading
+          eyebrow={focusLabel}
+          title={focusTitle}
+          subtitle={focusSub}
+          align="center"
+          dark
+        />
 
-          {/* Right 3 Pillar Cards */}
-          <div className="grid gap-3 sm:grid-cols-3 lg:max-w-2xl lg:w-full">
-            {FOCUS_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <motion.div
-                  key={pillar.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  whileHover={{ y: -3 }}
-                  className="rounded-2xl bg-white/5 border border-white/10 hover:border-maroon-500/70 p-4 transition-colors"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-maroon-800 text-white">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <h3 className="text-sm sm:text-base font-bold text-white">
-                      {pillar.title}
-                    </h3>
-                  </div>
-                  <p className="mt-2 text-xs text-neutral-300 leading-relaxed">
-                    {pillar.desc}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
+        {/* 3 Sharp Editorial Pillar Blocks (mirrors Figma centered 3-column accent block grid) */}
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {FOCUS_PILLARS.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <motion.div
+                key={pillar.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="flex flex-col items-center text-center bg-maroon-900/90 hover:bg-maroon-800 border border-maroon-700/60 px-6 py-8 shadow-lg shadow-black/30 transition-colors"
+              >
+                <span className="flex h-12 w-12 items-center justify-center bg-neutral-950 text-white border border-white/15">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 text-xl font-extrabold uppercase tracking-wider text-white">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm text-neutral-200 leading-relaxed">
+                  {pillar.desc}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Infinite Rolling Marquee Strip (directly mirrors Figma "RollingText") */}
+      <div className="relative mt-12 border-y border-white/10 bg-black/50 py-4 overflow-hidden">
+        <div className="flex w-max animate-marquee items-center gap-10">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <div
+              key={`${item}-${idx}`}
+              className="flex items-center gap-10 shrink-0"
+            >
+              <span className="font-[family-name:var(--font-tech)] text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/90 whitespace-nowrap">
+                {item}
+              </span>
+              <span className="h-2 w-2 rounded-full bg-maroon-500 shadow-[0_0_8px_rgba(191,52,78,0.85)]" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

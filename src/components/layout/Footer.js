@@ -7,15 +7,17 @@ export default function Footer() {
   const t = SITE_CONTENT.footer;
 
   return (
-    <footer className="border-t-2 border-maroon-800 bg-neutral-950 py-7 text-white">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between gap-4">
-        <p className="text-xs sm:text-sm font-semibold text-white">{t.rights}</p>
+    <footer className="border-t border-white/10 bg-black py-6 text-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
+        <p className="text-xs sm:text-sm font-semibold text-neutral-300">
+          {t.rights}
+        </p>
 
         <a
           href="#top"
           aria-label={t.backToTopLabel}
           title={t.backToTopLabel}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 hover:bg-maroon-800 border border-white/15 text-white transition-all hover:-translate-y-0.5"
+          className="flex h-10 w-10 shrink-0 items-center justify-center bg-maroon-800 hover:bg-white text-white hover:text-neutral-950 transition-colors"
         >
           <ArrowUp className="h-4 w-4" />
         </a>

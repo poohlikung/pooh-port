@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-jakarta), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-thai: var(--font-thai), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-exo2), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-exo2), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-tech: var(--font-orbitron), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-thai: var(--font-thai), var(--font-exo2), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
   /* Custom Blood-Red Maroon (แดงเลือดหมู) palette */
@@ -20,13 +22,14 @@
 
   --animate-float-slow: float-slow 12s ease-in-out infinite;
   --animate-float-delayed: float-delayed 15s ease-in-out infinite;
+  --animate-marquee: marquee 26s linear infinite;
 
   @keyframes float-slow {
     0%, 100% {
       transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-      transform: translate3d(18px, -22px, 0) scale(1.05);
+      transform: translate3d(16px, -18px, 0) scale(1.04);
     }
   }
 
@@ -35,7 +38,16 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-      transform: translate3d(-20px, 18px, 0) scale(1.06);
+      transform: translate3d(-18px, 16px, 0) scale(1.05);
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
     }
   }
 }
@@ -43,14 +55,30 @@
 @utility bg-grid-pattern {
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(17, 17, 19, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 19, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 17, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 19, 0.045) 1px, transparent 1px);
+}
+
+@utility bg-grid-dark {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.75rem;
   }
 
   body {
@@ -74,7 +102,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(110, 10, 29, 0.7);
+  background: rgba(110, 10, 29, 0.72);
   border: 2px solid transparent;
   background-clip: content-box;
 }

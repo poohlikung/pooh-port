@@ -29,7 +29,7 @@ export default function ProjectModal({ project, labels, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4"
         >
           <motion.div
             role="dialog"
@@ -40,7 +40,7 @@ export default function ProjectModal({ project, labels, onClose }) {
             exit={{ opacity: 0, scale: 0.94, y: 24 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-white border border-neutral-200 shadow-2xl"
+            className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-white border-2 border-neutral-950 shadow-2xl"
           >
             {/* Modal Banner */}
             <div
@@ -50,23 +50,23 @@ export default function ProjectModal({ project, labels, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label={labels.close}
-                className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/35 hover:bg-black/60 text-white backdrop-blur-md transition-colors"
+                className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center bg-black/40 hover:bg-maroon-800 text-white transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
 
               <div className="flex flex-wrap items-center gap-2 pr-12">
-                <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
+                <span className="bg-white/20 px-3 py-1 text-xs font-mono font-semibold">
                   {project.year}
                 </span>
-                <span className="rounded-full bg-black/40 px-3 py-1 text-xs font-semibold">
+                <span className="bg-black/45 px-3 py-1 text-xs font-semibold">
                   {project.metric}
                 </span>
               </div>
 
               <h3
                 id="project-modal-title"
-                className="mt-4 text-xl sm:text-3xl font-extrabold"
+                className="mt-4 text-xl sm:text-3xl font-extrabold uppercase tracking-tight"
               >
                 {project.title}
               </h3>
@@ -77,9 +77,8 @@ export default function ProjectModal({ project, labels, onClose }) {
 
             {/* Modal Content */}
             <div className="p-5 sm:p-8">
-              {/* Embedded YouTube Player OR Website Screenshot Preview */}
               {project.youtubeId ? (
-                <div className="mb-6 overflow-hidden rounded-2xl border border-neutral-200 shadow-sm bg-black">
+                <div className="mb-6 overflow-hidden border border-neutral-200 bg-black">
                   <div className="relative aspect-video w-full">
                     <iframe
                       src={`https://www.youtube.com/embed/${project.youtubeId}?rel=0`}
@@ -92,7 +91,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                 </div>
               ) : (
                 project.image && (
-                  <div className="mb-6 overflow-hidden rounded-2xl border border-neutral-200 shadow-sm bg-neutral-100">
+                  <div className="mb-6 overflow-hidden border border-neutral-200 bg-neutral-100">
                     <div className="relative aspect-[16/9] w-full">
                       <Image
                         src={project.image}
@@ -141,7 +140,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full sm:w-auto cursor-pointer rounded-xl px-4 py-3 sm:py-2.5 text-sm font-semibold text-neutral-700 hover:bg-neutral-100 transition-colors"
+                  className="w-full sm:w-auto cursor-pointer px-4 py-3 sm:py-2.5 text-sm font-bold text-neutral-700 hover:bg-neutral-100 transition-colors"
                 >
                   {labels.close}
                 </button>
@@ -151,7 +150,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 px-5 py-3 sm:py-2.5 text-sm font-semibold text-white transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-neutral-950 hover:bg-neutral-800 px-5 py-3 sm:py-2.5 text-sm font-bold text-white transition-colors"
                   >
                     <ExternalLink className="h-4 w-4 text-maroon-300" />
                     <span>{labels.demoModalLink}</span>
@@ -163,7 +162,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                     href={project.videoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 px-5 py-3 sm:py-2.5 text-sm font-semibold text-white transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-neutral-950 hover:bg-neutral-800 px-5 py-3 sm:py-2.5 text-sm font-bold text-white transition-colors"
                   >
                     <Play className="h-4 w-4 fill-maroon-400 text-maroon-400" />
                     <span>{labels.videoModalLink}</span>
@@ -174,7 +173,7 @@ export default function ProjectModal({ project, labels, onClose }) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 px-5 py-3 sm:py-2.5 text-sm font-semibold text-white transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-maroon-800 hover:bg-maroon-900 px-5 py-3 sm:py-2.5 text-sm font-bold text-white transition-colors"
                 >
                   <span>{labels.githubModalLink}</span>
                   <ArrowUpRight className="h-4 w-4" />
