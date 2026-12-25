@@ -96,9 +96,7 @@ export default function Navbar() {
               aria-hidden="true"
               className="h-2.5 w-2.5 rounded-full bg-brand-500 transition-transform duration-300 group-hover:scale-125"
             />
-            <span>
-              Pooh<span className="text-brand-600">.dev</span>
-            </span>
+            <span>Portfolio</span>
           </a>
 
           {/* Center: Gliding Active-Pill Swiss Navigation */}
