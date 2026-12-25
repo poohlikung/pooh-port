@@ -22,6 +22,7 @@ export const TECH_STACK = [
   { id: "git", name: "Git", icon: "/images/tech/git.svg" },
   { id: "github", name: "GitHub", icon: "/images/tech/github.svg" },
   { id: "docker", name: "Docker", icon: "/images/tech/docker.svg" },
+  { id: "postman", name: "Postman", icon: "/images/tech/postman.svg" },
   { id: "arduino", name: "Arduino", icon: "/images/tech/arduino.svg" },
   { id: "raspberrypi", name: "Raspberry Pi", icon: "/images/tech/raspberrypi.svg" },
   { id: "chatgpt", name: "ChatGPT", icon: "/images/tech/chatgpt.svg" },
@@ -64,8 +65,14 @@ export const TECH_STACK_CATEGORIES = [
     id: "hardware-tools",
     title: "Hardware, DevOps & เครื่องมือ",
     span: "lg:col-span-3",
-    items: ["git", "github", "docker", "arduino", "raspberrypi", "chatgpt"].map(
-      (id) => TECH_BY_ID[id]
-    ),
+    items: [
+      "git",
+      "github",
+      "docker",
+      "postman",
+      "arduino",
+      "raspberrypi",
+      "chatgpt",
+    ].map((id) => TECH_BY_ID[id]),
   },
 ];
