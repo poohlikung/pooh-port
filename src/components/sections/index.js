@@ -6,3 +6,4 @@ export { default as ProjectsSection } from "./ProjectsSection";
 export { default as ExperienceSection } from "./ExperienceSection";
 export { default as GallerySection } from "./GallerySection";
 export { default as ContactSection } from "./ContactSection";
+export { default as AiWorkflowSection } from "./AiWorkflowSection";

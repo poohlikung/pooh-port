@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-display-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-tech: var(--font-display-latin), var(--font-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-thai: var(--font-thai), var(--font-display-latin), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-tech: var(--font-inter), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-thai: var(--font-google-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-inter), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* Refined Swiss Editorial Palette: Museum White + Whisper Off-White + Carbon Ink + FastAPI Teal */
   --color-paper: #f7fafa;
@@ -88,6 +88,7 @@
 
   body {
     overflow-x: hidden;
+    font-optical-sizing: auto;
   }
 
   /* WCAG 2.2 AA/AAA crisp focus ring without disturbing resting hairline minimalism */

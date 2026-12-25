@@ -1,29 +1,18 @@
-import {
-  Space_Grotesk,
-  IBM_Plex_Sans_Thai,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Inter, Google_Sans } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/providers/MotionProvider";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display-latin",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const ibmPlexThai = IBM_Plex_Sans_Thai({
-  variable: "--font-thai",
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
   subsets: ["thai", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata = {
@@ -36,7 +25,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="th"
-      className={`${spaceGrotesk.variable} ${ibmPlexThai.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${googleSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-ink font-sans selection:bg-brand-500/20 selection:text-brand-900">
         <a

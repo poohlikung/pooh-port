@@ -8,6 +8,7 @@ import {
   ExperienceSection,
   GallerySection,
   ContactSection,
+  AiWorkflowSection,
 } from "@/components/sections";
 
 export default function HomePage() {
@@ -23,6 +24,7 @@ export default function HomePage() {
         <ProjectsSection />
         <ExperienceSection />
         <GallerySection />
+        <AiWorkflowSection />
         <ContactSection />
       </main>
       <Footer />
