@@ -7,10 +7,10 @@ const SECTIONS = [
   { id: "intro", label: "แนะนำตัว" },
   { id: "focus", label: "ความถนัดหลัก" },
   { id: "skills", label: "ทักษะ" },
+  { id: "ai-workflow", label: "AI ที่ใช้" },
+  { id: "automation", label: "Automation" },
   { id: "projects", label: "ผลงาน" },
   { id: "experience", label: "ประสบการณ์" },
-  { id: "gallery", label: "ภาพกิจกรรม" },
-  { id: "ai-workflow", label: "AI ที่ใช้" },
   { id: "contact", label: "ติดต่อ" },
 ];
 

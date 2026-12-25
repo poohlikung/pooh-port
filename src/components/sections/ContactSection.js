@@ -35,7 +35,7 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="relative bg-ink text-white">
-      <div className="relative overflow-hidden py-16 sm:py-24">
+      <div className="relative overflow-hidden py-12 sm:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-grid-dark opacity-90"
@@ -55,7 +55,7 @@ export default function ContactSection() {
           />
 
           {/* Clean Contact Info Strip */}
-          <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm sm:text-base text-neutral-300">
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm sm:text-base text-neutral-300">
             <a
               href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
               className="inline-flex items-center gap-2.5 hover:text-white transition-colors"
@@ -133,7 +133,7 @@ export default function ContactSection() {
           {/* Cursor-Spotlight Resume Download Bar */}
           <SpotlightSurface
             dark
-            className="mt-9 rounded-2xl border border-brand-500/35 bg-white/[0.03] p-6 sm:p-8"
+            className="mt-7 rounded-2xl border border-brand-500/35 bg-white/[0.03] p-6 sm:p-8"
           >
             <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div>

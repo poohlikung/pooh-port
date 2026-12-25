@@ -49,7 +49,7 @@ export default function HeroSection() {
     <section
       id="intro"
       ref={sectionRef}
-      className="relative overflow-hidden bg-white bg-swiss-grid border-b border-hairline scroll-mt-0 pt-32 pb-24 sm:pt-36 sm:pb-28 lg:pt-36 lg:pb-24"
+      className="relative overflow-hidden bg-white bg-swiss-grid border-b border-hairline scroll-mt-0 pt-32 pb-20 sm:pt-34 sm:pb-20 lg:pt-34 lg:pb-20"
     >
       <TechGravityField containerRef={sectionRef} />
 

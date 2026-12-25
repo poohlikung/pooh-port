@@ -11,6 +11,7 @@ import {
   BrainCircuit,
   Bot,
   Wrench,
+  BellRing,
   ArrowUpRight,
   Calendar,
   ExternalLink,
@@ -26,6 +27,7 @@ const ICON_MAP = {
   BrainCircuit,
   Bot,
   Wrench,
+  BellRing,
 };
 
 export default function ProjectCard({
@@ -79,6 +81,12 @@ export default function ProjectCard({
             <>
               {project.image ? (
                 <>
+                  {project.imageBg && (
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 ${project.imageBg}`}
+                    />
+                  )}
                   <Image
                     src={project.image}
                     alt={`ภาพผลงาน ${project.title}`}
@@ -88,11 +96,21 @@ export default function ProjectCard({
                         ? "(max-width: 768px) 95vw, 680px"
                         : "(max-width: 768px) 95vw, 480px"
                     }
-                    className={`object-cover ${
-                      project.youtubeId ? "object-center" : "object-top"
+                    className={`${
+                      project.imageFit === "contain"
+                        ? "object-contain p-2"
+                        : `object-cover ${
+                            project.youtubeId ? "object-center" : "object-top"
+                          }`
                     } transition-transform duration-700 ease-out group-hover:scale-[1.035]`}
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/35" />
+                  <div
+                    className={`pointer-events-none absolute inset-0 ${
+                      project.imageFit === "contain"
+                        ? "bg-gradient-to-b from-black/35 via-transparent to-black/15"
+                        : "bg-gradient-to-b from-black/50 via-black/10 to-black/35"
+                    }`}
+                  />
                 </>
               ) : (
                 <>

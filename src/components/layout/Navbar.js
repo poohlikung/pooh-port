@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { id: "skills", key: "skills" },
   { id: "projects", key: "projects" },
   { id: "experience", key: "experience" },
-  { id: "gallery", key: "gallery" },
   { id: "contact", key: "contact" },
 ];
 

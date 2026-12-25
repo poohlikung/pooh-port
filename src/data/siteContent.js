@@ -49,7 +49,7 @@ export const SITE_CONTENT = {
     filters: {
       all: "ทั้งหมด",
       web: "เว็บแอป",
-      ai: "AI & ข้อมูล",
+      ai: "AI & Automation",
       robotics: "หุ่นยนต์",
     },
     viewDetails: "อ่านรายละเอียด",

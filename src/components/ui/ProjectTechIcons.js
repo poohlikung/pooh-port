@@ -13,6 +13,7 @@ import {
   Radio,
   Cpu,
   Wrench,
+  Clock,
   Code2,
 } from "lucide-react";
 
@@ -30,6 +31,7 @@ const LUCIDE_MAP = {
   Radio,
   Cpu,
   Wrench,
+  Clock,
 };
 
 export default function ProjectTechIcons({ items, size = "sm" }) {

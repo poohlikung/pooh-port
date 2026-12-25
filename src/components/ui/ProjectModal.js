@@ -138,14 +138,22 @@ export default function ProjectModal({ project, labels, onClose }) {
                 </div>
               ) : (
                 project.image && (
-                  <div className="mb-6 overflow-hidden rounded-xl border border-hairline bg-paper">
+                  <div
+                    className={`mb-6 overflow-hidden rounded-xl border border-hairline ${
+                      project.imageBg || "bg-paper"
+                    }`}
+                  >
                     <div className="relative aspect-[16/9] w-full">
                       <Image
                         src={project.image}
                         alt={`ตัวอย่างหน้าเว็บ ${project.title}`}
                         fill
                         sizes="(max-width: 768px) 95vw, 640px"
-                        className="object-cover object-top"
+                        className={
+                          project.imageFit === "contain"
+                            ? "object-contain p-2"
+                            : "object-cover object-top"
+                        }
                       />
                     </div>
                   </div>

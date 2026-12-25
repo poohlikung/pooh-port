@@ -15,6 +15,19 @@ function getBentoSpan(index, total) {
       ? { span: "md:col-span-12", layout: "horizontal" }
       : { span: "md:col-span-6", layout: "standard" };
   }
+  if (total === 7) {
+    // Flagship horizontal hero (12) + 3 balanced alternating Bento rows (5+7, 7+5, 5+7)
+    const sevenPattern = [
+      { span: "md:col-span-12", layout: "horizontal" },
+      { span: "md:col-span-5", layout: "standard" },
+      { span: "md:col-span-7", layout: "wide" },
+      { span: "md:col-span-7", layout: "wide" },
+      { span: "md:col-span-5", layout: "standard" },
+      { span: "md:col-span-5", layout: "standard" },
+      { span: "md:col-span-7", layout: "wide" },
+    ];
+    return sevenPattern[index];
+  }
   const pattern = [
     { span: "md:col-span-7", layout: "wide" },
     { span: "md:col-span-5", layout: "standard" },
@@ -40,7 +53,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative py-16 sm:py-24 bg-white border-b border-hairline"
+      className="relative py-12 sm:py-16 bg-white border-b border-hairline"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
         {/* Heading + Sleek Gliding Segmented Control */}
@@ -53,57 +66,48 @@ export default function ProjectsSection() {
             className="lg:max-w-xl"
           />
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 self-start lg:self-end shrink-0 w-full sm:w-auto">
-            <div
-              role="tablist"
-              aria-label="หมวดหมู่ผลงาน"
-              className="grid grid-cols-2 sm:inline-flex items-center gap-1 rounded-xl sm:rounded-full border border-hairline bg-paper p-1 w-full sm:w-auto shrink-0"
-            >
-              {FILTER_KEYS.map((key) => {
-                const isActive = activeFilter === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveFilter(key)}
-                    className={`relative z-10 cursor-pointer whitespace-nowrap px-3.5 py-2 text-xs sm:text-sm font-medium text-center transition-colors duration-200 ${
-                      isActive
-                        ? "text-ink font-semibold"
-                        : "text-ink-muted hover:text-ink"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="project-filter-pill"
-                        transition={{
-                          type: "spring",
-                          stiffness: 420,
-                          damping: 34,
-                        }}
-                        className="absolute inset-0 -z-10 rounded-lg sm:rounded-full border border-hairline bg-white shadow-[0_2px_8px_rgba(9,12,12,0.06)]"
-                      />
-                    )}
-                    {t.filters[key]}
-                  </button>
-                );
-              })}
-            </div>
-
-            <span
-              aria-live="polite"
-              className="inline-flex shrink-0 items-center self-start sm:self-center whitespace-nowrap rounded-full border border-hairline bg-paper px-3 py-1.5 font-mono text-xs font-medium text-ink-muted tabular-nums"
-            >
-              {filteredProjects.length} โปรเจกต์
-            </span>
+          <div
+            role="tablist"
+            aria-label="หมวดหมู่ผลงาน"
+            className="grid grid-cols-2 sm:inline-flex items-center gap-1 rounded-xl sm:rounded-full border border-hairline bg-paper p-1 self-start lg:self-end w-full sm:w-auto shrink-0"
+          >
+            {FILTER_KEYS.map((key) => {
+              const isActive = activeFilter === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(key)}
+                  className={`relative z-10 cursor-pointer whitespace-nowrap px-3.5 py-2 text-xs sm:text-sm font-medium text-center transition-colors duration-200 ${
+                    isActive
+                      ? "text-ink font-semibold"
+                      : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="project-filter-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-0 -z-10 rounded-lg sm:rounded-full border border-hairline bg-white shadow-[0_2px_8px_rgba(9,12,12,0.06)]"
+                    />
+                  )}
+                  {t.filters[key]}
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Editorial Bento Grid */}
         <motion.div
           layout
-          className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6"
+          className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {

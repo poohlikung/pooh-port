@@ -6,9 +6,9 @@ import {
   SkillsSection,
   ProjectsSection,
   ExperienceSection,
-  GallerySection,
   ContactSection,
   AiWorkflowSection,
+  AutomationSection,
 } from "@/components/sections";
 
 export default function HomePage() {
@@ -21,10 +21,10 @@ export default function HomePage() {
         <HeroSection />
         <FocusBanner />
         <SkillsSection />
+        <AiWorkflowSection />
+        <AutomationSection />
         <ProjectsSection />
         <ExperienceSection />
-        <GallerySection />
-        <AiWorkflowSection />
         <ContactSection />
       </main>
       <Footer />

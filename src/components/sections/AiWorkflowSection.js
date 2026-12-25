@@ -29,7 +29,7 @@ export default function AiWorkflowSection() {
     <section
       id="ai-workflow"
       aria-label="AI ที่ใช้ในการทำงานและพัฒนาโปรเจกต์"
-      className="relative py-16 sm:py-24 bg-paper bg-swiss-grid"
+      className="relative py-12 sm:py-16 bg-white bg-swiss-grid border-b border-hairline"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
         <SectionHeading
@@ -40,7 +40,7 @@ export default function AiWorkflowSection() {
         />
 
         {/* 2-Track Swiss Infographic Diagram */}
-        <div className="mt-10 sm:mt-12 grid gap-6 lg:grid-cols-12 items-stretch">
+        <div className="mt-8 sm:mt-10 grid gap-6 lg:grid-cols-12 items-stretch">
           {/* Track 1: Gemini Neon -> 2 Skills (ui-ux-pro-max + frontend-design) */}
           <SpotlightSurface className="swiss-card rounded-2xl p-6 sm:p-8 lg:col-span-7 flex flex-col">
             <div className="relative z-10 flex flex-col h-full">

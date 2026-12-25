@@ -118,6 +118,35 @@ export const PROJECTS = [
     demoUrl: "https://dog-emotion-detector-ne1c.onrender.com/",
   },
   {
+    id: "telegram-gas-reminder",
+    year: "2026",
+    category: "ai",
+    icon: "BellRing",
+    image: "/images/automation-telegram-msg.png",
+    imageFit: "contain",
+    imageBg: "bg-[#9ec18c]",
+    gradient: "from-brand-950 via-brand-700 to-ink",
+    metric: "AI Automation • TA",
+    title: "Telegram GAS Reminder",
+    subtitle: "ระบบ Cronjob แจ้งเตือนงาน TA อัตโนมัติผ่าน Telegram",
+    summary:
+      "ระบบ AI Automation และ Cronjob บน Google Apps Script ช่วยแจ้งเตือนงานผู้ช่วยสอน (TA) ตามตารางงานที่ชัดเจนเข้า Telegram อัตโนมัติแบบ Serverless ไม่ต้องเปิดเครื่องทิ้งไว้",
+    details:
+      "พัฒนาด้วย Google Apps Script เชื่อมต่อ Telegram Bot API เพื่อนำมาช่วยงานผู้ช่วยสอน (TA) ในการส่งข้อความและรูปภาพแจ้งเตือนตามตารางเวลาที่ชัดเจน เช่น รอบ Quiz Week โดยทำงานแบบ Serverless บน Google Cloud ฟรี 100% พร้อมจัดเก็บค่าลับอย่าง BOT_TOKEN และ CHAT_ID ไว้อย่างปลอดภัยใน Script Properties",
+    highlights: [
+      "นำมาช่วยงานผู้ช่วยสอน (TA) แจ้งเตือนรอบควิซและประกาศสำคัญตามตารางงานอัตโนมัติ",
+      "ทำงานแบบ Serverless บน Google Cloud ฟรี 100% ด้วย Google Apps Script Cron Trigger",
+      "เก็บค่าลับ BOT_TOKEN และ CHAT_ID ใน Script Properties ไม่ฝังไว้ในโค้ด",
+    ],
+    tech: [
+      { name: "Google Apps Script", icon: "/images/ai/google-apps-script.svg" },
+      { name: "JavaScript", icon: "/images/tech/javascript.svg" },
+      { name: "Telegram Bot API", icon: "/images/ai/telegram.svg" },
+      { name: "Cronjob Automation", lucide: "Clock" },
+    ],
+    githubUrl: "https://github.com/poohlikung/telegram-gas-reminder",
+  },
+  {
     id: "inex-hit-the-ball",
     year: "2024–2025",
     category: "robotics",

@@ -10,7 +10,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative py-16 sm:py-24 bg-paper border-b border-hairline"
+      className="relative py-12 sm:py-16 bg-paper border-b border-hairline"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
         <SectionHeading
@@ -21,7 +21,7 @@ export default function SkillsSection() {
         />
 
         {/* Categorized Swiss Editorial Bento Grid (Row 1: 2+2+2, Row 2: 3+3) */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
           {TECH_STACK_CATEGORIES.map((category) => (
             <SpotlightSurface
               key={category.id}

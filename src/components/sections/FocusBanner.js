@@ -45,7 +45,7 @@ export default function FocusBanner() {
     <section
       id="focus"
       aria-label="ความถนัดหลัก"
-      className="relative overflow-hidden bg-ink text-white pt-16 sm:pt-24 pb-0"
+      className="relative overflow-hidden bg-ink text-white pt-12 sm:pt-16 pb-0"
     >
       {/* Whisper-Subtle Architectural Grid & Ambient Glow */}
       <div
@@ -67,7 +67,7 @@ export default function FocusBanner() {
         />
 
         {/* Seamless Hairline-Divided 3-Column Swiss Instrument Bar with Pointer Spotlight */}
-        <div className="mt-10 sm:mt-12 grid sm:grid-cols-3 rounded-2xl border border-white/12 bg-white/[0.025] divide-y sm:divide-y-0 sm:divide-x divide-white/10 overflow-hidden">
+        <div className="mt-8 sm:mt-10 grid sm:grid-cols-3 rounded-2xl border border-white/12 bg-white/[0.025] divide-y sm:divide-y-0 sm:divide-x divide-white/10 overflow-hidden">
           {FOCUS_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
@@ -100,7 +100,7 @@ export default function FocusBanner() {
       </div>
 
       {/* Serene Architectural Ticker Band (pauses smoothly on hover) */}
-      <div className="group relative mt-14 sm:mt-16 border-t border-white/10 bg-white/[0.02] py-4 overflow-hidden">
+      <div className="group relative mt-10 sm:mt-12 border-t border-white/10 bg-white/[0.02] py-4 overflow-hidden">
         <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] items-center gap-10">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <div

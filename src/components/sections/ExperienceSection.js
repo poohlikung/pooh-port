@@ -49,7 +49,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative py-16 sm:py-24 bg-paper border-b border-hairline"
+      className="relative py-12 sm:py-16 bg-paper border-b border-hairline"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
         <SectionHeading
@@ -60,7 +60,7 @@ export default function ExperienceSection() {
         />
 
         {/* Rounded Swiss Timeline + Individual Spotlight Cards */}
-        <div className="relative mt-12 pl-6 sm:pl-10">
+        <div className="relative mt-8 sm:mt-10 pl-6 sm:pl-10">
           <div
             aria-hidden="true"
             className="absolute left-[7px] sm:left-[15px] top-3 bottom-3 w-[2px] rounded-full bg-gradient-to-b from-brand-500 via-hairline-strong to-hairline"
